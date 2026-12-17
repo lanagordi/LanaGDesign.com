@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="showcase" data-view="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080f0c">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Maya Prime Group | כניסה לפרויקט</title>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/laptop-stone.png" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/embla.min.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body>
+  <section class="studio-runway" aria-labelledby="studio-title">
+    <h1 id="studio-title" class="visually-hidden">מאיה פריים גרופ</h1>
+    <div class="studio-stage">
+      <svg class="studio-art" viewBox="0 0 1738 905" width="1738" height="905"
+           role="img" aria-label="מחשב נייד על גוש שיש ירוק. המגדל של מאיה פריים מוצג על המסך.">
+        <defs>
+          <image id="studio-photo" href="assets/images/laptop-stone.png" width="1738" height="905"/>
+          <!-- Follow the photographed edges so the ivory mark sits behind the hardware. -->
+          <clipPath id="studio-silhouette">
+            <path d="M424 704V197Q424 168 453 168H1288Q1318 168 1318 197V681
+                     H1484Q1496 681 1501 683V697L1473 707L1499 710L1523 712
+                     L1550 715L1579 718Q1584 719 1583 727L1580 785L1578 856L1575 905
+                     H85L99 873L105 850L116 822L124 798L131 784L144 767L155 746L164 728
+                     L174 720L181 717L197 715L220 712L260 707L302 705L362 704Z"/>
+          </clipPath>
+          <clipPath id="studio-display"><rect x="440" y="202" width="861" height="450"/></clipPath>
+          <linearGradient id="studio-glass" x1="0" y1=".55" x2="1" y2=".15" gradientUnits="objectBoundingBox">
+            <stop stop-color="#fff6df" stop-opacity="0"/>
+            <stop offset=".47" stop-color="#fff6df" stop-opacity="0"/>
+            <stop offset=".65" stop-color="#fff6df" stop-opacity=".065"/>
+            <stop offset=".88" stop-color="#fff6df" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="studio-brand">
+          <image href="assets/brand-ivory.svg" x="160" y="8" width="1418" height="302.22" opacity=".1"/>
+        </g>
+        <g class="studio-set">
+          <use href="#studio-photo" clip-path="url(#studio-silhouette)"/>
+          <g clip-path="url(#studio-display)">
+            <g class="studio-pixels">
+              <use href="#studio-photo" transform="translate(870.5 427) scale(1.018) translate(-870.5 -427)"/>
+            </g>
+            <rect class="studio-glint" x="180" y="202" width="1380" height="450" opacity="0" fill="url(#studio-glass)"/>
+          </g>
+        </g>
+      </svg>
+      <a class="studio-enter" href="landing.html#top" aria-label="כניסה לסיור במגדל מאיה פריים">
+        <span>גללו לכניסה</span>
+        <svg viewBox="0 0 16 20" width="16" height="20" aria-hidden="true">
+          <path d="M8 2v15m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.15"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+  <main id="landing" inert></main>
+</body>
+</html>

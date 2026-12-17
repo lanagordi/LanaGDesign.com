@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1207 762" preserveAspectRatio="none">
+  <!-- The phone overlaps the lower right of the laptop screen. -->
+  <path fill="white" d="M10 0H1197Q1207 0 1207 10V303H1105Q1056 303 1056 352V762H6Q0 762 0 756V10Q0 0 10 0Z"/>
+</svg>

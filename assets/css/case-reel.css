@@ -1,0 +1,51 @@
+/* A scrollable strip keeps the images accessible before the carousels initialize. */
+.book { margin-top: clamp(3rem, 6vw, 6rem); }
+.creatives .post { margin: 0; }
+.reel:not(.is-carousel) .reel__stage {
+  display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory;
+}
+.reel:not(.is-carousel) .reel__stage > a { flex: 0 0 72%; scroll-snap-align: center; }
+.sheet { display: block; cursor: zoom-in; aspect-ratio: 16/9; }
+.is-carousel .reel__stage {
+  display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); gap: 0;
+  overflow: clip; isolation: isolate; touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none; cursor: grab; padding-block: .75rem;
+}
+.book.is-carousel .reel__stage { width: 100vw; margin-inline: calc(50% - 50vw); }
+.is-carousel .reel__stage > a {
+  grid-area: 1 / 1; width: min(55vw, 1120px, 115svh);
+  transform: var(--pose); opacity: var(--tone);
+  cursor: pointer; backface-visibility: hidden; -webkit-user-drag: none;
+}
+.creatives.is-carousel .reel__stage > a { width: min(34%, 55svh, 510px); }
+.is-carousel .reel__stage > a[aria-current] { cursor: zoom-in; }
+.is-carousel .reel__stage.is-dragging, .is-carousel .is-dragging > a { cursor: grabbing; }
+.reel__controls:not([hidden]) {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(.625rem, 2.2vw, 2rem); margin-top: clamp(.75rem, 1.75vw, 1.75rem);
+}
+.reel__arrow {
+  width: 46px; height: 46px; display: grid; place-items: center;
+  border: 1px solid var(--grey-500); border-radius: 50%; font-size: 1rem;
+  transition: color .25s, background .25s, border-color .25s;
+}
+.reel__arrow:hover { color: var(--black); background: var(--white); border-color: white; }
+.reel__dots { display: flex; }
+.reel__dots button {
+  display: grid; place-items: center; width: clamp(16px, 2vw, 24px); height: 44px;
+}
+.reel__dots button::before {
+  content: ""; background: var(--grey-500); border-radius: 50%; width: 7px; height: 7px;
+  transition: background .3s, transform .3s var(--ease-out);
+}
+.reel__dots button:hover::before { background: var(--white); }
+.reel__dots button[aria-current]::before { transform: scale(1.3); background: var(--case-accent); }
+
+@media (max-width: 740px) {
+  .book.is-carousel .reel__stage > a { width: 82%; }
+  .creatives.is-carousel .reel__stage > a { width: 70%; }
+  .reel__controls:not([hidden]) { gap: .375rem; margin-top: .5rem; }
+  .reel__arrow { width: 42px; height: 42px; }
+  .reel__dots button { width: clamp(14px, 4.5vw, 24px); }
+  .reel__dots button::before { width: 6px; height: 6px; }
+}

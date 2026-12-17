@@ -1,0 +1,146 @@
+/* Selected works — "The Turntable" (chosen)
+   A wide 3D ring of project slabs (front, back and two edges, like a book with a spine).
+   It turns on its own, slowly and continuously; drag throws it, scrolling spins it.
+   The slab facing you is in colour; the rest fall back to grey and dim with depth. */
+
+.works-ring {
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: grid; grid-template-rows: auto auto auto; align-content: center; gap: clamp(0.5rem, 2vh, 1.5rem);
+  padding: clamp(7rem, 20vh, 13rem) var(--gutter) clamp(2rem, 5vh, 3rem);
+  --t: 12px;      /* slab thickness, set from JS */
+  --rad: 12px;    /* corner radius of every slab */
+}
+/* a soft stage light that fades out long before the section edges, so nothing shows a seam */
+.works-ring::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 38% at 50% 50%, rgba(255,255,255,0.05), transparent 72%),
+    radial-gradient(ellipse 34% 7% at 50% 74%, rgba(255,255,255,0.045), transparent 75%);
+}
+
+/* ---------- header ---------- */
+.wr-head { position: relative; z-index: 3; text-align: center; display: grid; gap: 0.75rem; justify-items: center; }
+.wr-head .mono { color: var(--grey-400); }
+
+/* ---------- ghost index number behind the ring ---------- */
+.wr-ghost {
+  position: absolute; z-index: 0; left: 50%; top: 50%; translate: -50% -50%;
+  font-family: var(--font-display); font-weight: 800; line-height: 1;
+  font-size: min(44vh, 32vw); letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px var(--ink-800);
+  pointer-events: none; user-select: none; white-space: nowrap;
+}
+
+/* ---------- 3D stage ---------- */
+.wr-stage {
+  position: relative; z-index: 2; align-self: center;
+  height: var(--stage-h, 56vh);
+  perspective: 1400px; perspective-origin: 50% 40%;
+  touch-action: pan-y; cursor: grab; outline: none;
+  user-select: none; -webkit-user-select: none;
+}
+.wr-stage.is-dragging { cursor: grabbing; }
+.wr-stage:focus-visible { outline: 1px dashed var(--grey-500); outline-offset: 8px; }
+/* Only the visible front faces receive clicks. The enclosing stage still handles drags. */
+.wr-tilt { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.wr-ring {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform-style: preserve-3d; will-change: transform;
+}
+.wr-plate {
+  position: absolute; left: 0; top: 0; display: block;
+  width: var(--w, 240px); height: var(--h, 160px);
+  margin: calc(var(--h, 160px) / -2) 0 0 calc(var(--w, 240px) / -2);
+  transform-style: preserve-3d; -webkit-user-drag: none;
+  --g: 1; --b: 0.4;
+}
+
+/* faces */
+.wr-face {
+  position: absolute; inset: 0; display: block; overflow: hidden; border-radius: var(--rad);
+  background: var(--ink-900); isolation: isolate;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.wr-face--front { transform: translateZ(calc(var(--t) / 2)); pointer-events: auto; }
+.wr-face--back  { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); }
+.wr-face img {
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+}
+/* colour to grey, and depth dimming, as composited overlays (cheap to update every frame) */
+.wr-face::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: #808080; mix-blend-mode: saturation; opacity: var(--g);
+}
+.wr-face::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: rgba(0,0,0, calc(1 - var(--b)));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09);
+}
+.wr-plate.is-front .wr-face--front { box-shadow: 0 0 0 1px rgba(255,255,255,0.5), 0 0 70px rgba(255,255,255,0.07); }
+
+/* corner ticks on the slab facing you */
+.wr-corners {
+  position: absolute; inset: 10px; z-index: 2; pointer-events: none; opacity: 0;
+  transition: opacity var(--dur-base);
+  background:
+    linear-gradient(#fff,#fff) 0 0 / 10px 1px, linear-gradient(#fff,#fff) 0 0 / 1px 10px,
+    linear-gradient(#fff,#fff) 100% 0 / 10px 1px, linear-gradient(#fff,#fff) 100% 0 / 1px 10px,
+    linear-gradient(#fff,#fff) 0 100% / 10px 1px, linear-gradient(#fff,#fff) 0 100% / 1px 10px,
+    linear-gradient(#fff,#fff) 100% 100% / 10px 1px, linear-gradient(#fff,#fff) 100% 100% / 1px 10px;
+  background-repeat: no-repeat; mix-blend-mode: difference;
+}
+.wr-plate.is-front .wr-corners { opacity: 0.9; }
+
+/* edges: the "spine" you see as a slab turns side-on */
+.wr-edge {
+  position: absolute; display: block; top: var(--rad); height: calc(100% - var(--rad) * 2);
+  left: calc(50% - var(--t) / 2); width: var(--t);
+  background: linear-gradient(90deg, #101010, #3a3a3a 50%, #161616);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.wr-edge--r { transform: rotateY(90deg)  translateZ(calc(var(--w) / 2)); }
+.wr-edge--l { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+
+.wr-tag {
+  position: absolute; left: 0; right: 0; top: calc(100% + 0.9rem); text-align: center;
+  transform: translateZ(calc(var(--t) / 2));
+  color: var(--grey-400); opacity: calc(var(--b) * 1.6 - 0.6); white-space: nowrap;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+
+/* ---------- below the ring: centred title, then the two arrows, then all projects ---------- */
+.wr-foot {
+  position: relative; z-index: 3;
+  display: grid; justify-items: center; text-align: center; gap: clamp(1.25rem, 3vh, 1.75rem);
+}
+.wr-info { display: grid; justify-items: center; gap: 0.55rem; }
+.wr-index { color: var(--grey-400); }
+.wr-index b { color: var(--white); font-weight: 500; }
+.wr-title {
+  font-family: var(--font-display); font-weight: 600; text-transform: uppercase;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1; letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.wr-title a { color: var(--white); }
+.wr-tags { color: var(--grey-400); }
+
+/* two arrows with clean empty space between them */
+.wr-buttons { display: flex; align-items: center; gap: clamp(4.5rem, 10vw, 9rem); }
+.wr-btn {
+  cursor: pointer;
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--ink-600); background: transparent; color: var(--white);
+  transition: border-color var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+.wr-btn:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+.wr-btn:active { transform: scale(0.94); }
+.wr-btn svg { width: 15px; height: 15px; }
+.wr-all { margin-top: 0.25rem; }
+
+@media (max-width: 900px) {
+  .wr-title { font-size: 1.5rem; white-space: normal; }
+  .wr-buttons { gap: 4.5rem; }
+}
+
+/* the centred title below the ring replaces the small per-slab labels */
+.wr-tag { display: none; }

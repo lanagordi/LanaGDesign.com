@@ -1,0 +1,75 @@
+/* =========================================================
+   LanaG design — design system v0.1 (color + type)
+   Base: lanagdesign.com — black ground, white type, Poppins text,
+   Julius Sans One wordmark. Titles: Unbounded.
+   Added: a grey ramp and a mono "tech" voice.
+   No accent color yet, on purpose.
+   Elementor mapping: each --color-* role = one Global Color,
+   each --font-* = one Global Font (all on Google Fonts).
+   ========================================================= */
+
+:root {
+  /* ---------- Neutral ramp ---------- */
+  --black:    #000000;
+  --ink-950:  #0A0A0A;  /* page ground */
+  --ink-900:  #121212;  /* raised surface */
+  --ink-800:  #1C1C1C;  /* card / hover surface */
+  --ink-700:  #2B2B2B;  /* hairlines, borders */
+  --ink-600:  #3D3D3D;  /* strong borders */
+  --grey-500: #6E6E6E;  /* decorative only, large text */
+  --grey-400: #8F8F8F;  /* muted text (6.4:1 on ink-950) */
+  --grey-300: #B4B4B4;  /* secondary text */
+  --grey-200: #D6D6D6;  /* body text on dark */
+  --grey-100: #EBEBEB;
+  --paper:    #F4F4F2;  /* light sections */
+  --white:    #FFFFFF;
+
+  /* ---------- Roles (use these in components) ---------- */
+  --color-bg:          var(--ink-950);
+  --color-surface:     var(--ink-900);
+  --color-surface-2:   var(--ink-800);
+  --color-line:        var(--ink-700);
+  --color-text:        var(--white);
+  --color-text-body:   var(--grey-200);
+  --color-text-muted:  var(--grey-400);
+  --color-text-faint:  var(--grey-500);
+  --color-inverse-bg:  var(--paper);
+  --color-inverse-text:var(--ink-950);
+
+  /* ---------- Type families ---------- */
+  --font-display: "Unbounded", "Poppins", sans-serif;        /* titles: wide, geometric, tech */
+  --font-logo:    "Julius Sans One", "Poppins", sans-serif;  /* from current site: wordmark + H2 section titles */
+  --font-h2:      var(--font-logo);
+  --fw-h2:        400;   /* Julius Sans One Regular */
+  --font-sans:    "Poppins", system-ui, sans-serif;          /* from current site: text */
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace; /* new: the AI / tech voice for labels and data */
+
+  /* ---------- Type scale (fluid, 375 → 1440) ---------- */
+  --fs-mega:  clamp(4.5rem, 16vw, 16rem);     /* hero name */
+  --fs-h1:    clamp(2.75rem, 6.2vw, 6.5rem);
+  --fs-h2:    clamp(2rem, 1.1rem + 2.7vw, 3.125rem);  /* section titles: 50px on desktop */
+  --fs-h3:    clamp(1.375rem, 2vw, 1.75rem);
+  --fs-lead:  clamp(1.0625rem, 1.3vw, 1.25rem);
+  --fs-body:  1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;                         /* mono, uppercase */
+
+  --lh-tight: 0.9;
+  --lh-head:  1.04;
+  --lh-body:  1.6;
+
+  --tracking-mega:  -0.03em;
+  --tracking-head:  -0.025em;
+  --tracking-label: 0.14em;
+
+  /* ---------- Space + layout ---------- */
+  --gutter: clamp(1.25rem, 3.6vw, 3.25rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 3rem;    --space-8: 4.5rem;
+
+  /* ---------- Motion ---------- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);   /* = GSAP expo.out */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+}

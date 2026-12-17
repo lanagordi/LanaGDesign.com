@@ -1,0 +1,105 @@
+/* Services & Expertise (content from lanagdesign.com).
+   On hover the row fills with white and the title letters roll.
+   On touch: the row crossing the middle of the screen lights up and shows a thumbnail.
+   Scrolling: titles slide in from alternating sides and lean with scroll speed. */
+
+.svc { position: relative; padding: clamp(6rem, 16vh, 11rem) var(--gutter) clamp(5rem, 14vh, 9rem); }
+.svc::before {   /* a soft light that fades long before any edge: no seams with the works above */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 45% 35% at 18% 22%, rgba(255,255,255,0.035), transparent 75%);
+}
+.works-ring + .svc, .svc + .next { border-top: 0; }
+
+/* ---------- heading ---------- */
+.svc-head {
+  position: relative; max-width: 1320px; margin: 0 auto clamp(2.5rem, 7vh, 4.5rem);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem;
+}
+.svc-amp { color: var(--grey-500); }
+.svc-count { color: var(--grey-400); padding-top: 0.75em; white-space: nowrap; }
+
+/* ---------- rows ---------- */
+.svc-list { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 1320px; }
+.svc-row { position: relative; }
+.svc-row__line { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 1px; background: var(--ink-700); transform-origin: 0 50%; }
+.svc-row__line--end { top: auto; bottom: 0; }
+
+.svc-row__in {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem);
+  grid-template-columns: clamp(2.25rem, 5vw, 5rem) minmax(0, 1fr) minmax(0, 30ch) 56px;
+  grid-template-areas: "num name desc side";
+  padding: clamp(1.6rem, 3.8vh, 2.75rem) clamp(0.75rem, 1.6vw, 1.75rem);
+  color: var(--white);
+  transition: color 0.45s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+.svc-row__fill {   /* scaled by JS from the side the pointer (or the scroll) came from */
+  position: absolute; inset: 0; z-index: -1; background: var(--paper);
+  transform: scaleY(0); transform-origin: 50% 0%;
+}
+.svc-row__num { grid-area: num; align-self: start; padding-top: 0.55em; color: var(--grey-500); transition: color 0.45s var(--ease-out); }
+.svc-row__slide { grid-area: name; display: block; }
+.svc-row__name {
+  display: block;
+  font-family: var(--font-display); font-weight: 600; text-transform: uppercase;
+  font-size: clamp(1.5rem, 0.85rem + 2.3vw, 3.25rem); line-height: 1; letter-spacing: -0.035em;
+  transition: translate 0.7s var(--ease-out);
+}
+.svc-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+.svc-w > .roll { display: inline-block; }
+.svc-row__desc {
+  grid-area: desc; color: var(--grey-300); max-width: 30ch;
+  font-size: clamp(0.9375rem, 0.85rem + 0.25vw, 1.0625rem); line-height: 1.5;
+  transition: color 0.45s var(--ease-out);
+}
+.svc-row__side { grid-area: side; position: relative; width: 56px; height: 56px; justify-self: end; }
+.svc-row__arrow {
+  position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--ink-600); color: var(--white);
+  transition: background 0.45s var(--ease-out), border-color 0.45s, color 0.45s, opacity 0.4s;   /* no transform: GSAP owns it */
+}
+.svc-row__arrow svg { width: 16px; height: 16px; transition: transform 0.6s var(--ease-out); }
+.svc-row__thumb {   /* touch only: a small picture that pops in on the active row */
+  display: none; position: absolute; right: 0; top: 50%; width: 64px; aspect-ratio: 1 / 1; margin-top: -32px;
+  border-radius: 10px; overflow: hidden; transform: scale(0) rotate(-8deg);
+  transition: transform 0.7s var(--ease-out);
+}
+.svc-row__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the lit row */
+.svc-row.is-on .svc-row__in { color: var(--ink-950); }
+.svc-row.is-on .svc-row__num { color: var(--ink-950); }
+.svc-row.is-on .svc-row__desc { color: var(--ink-700); }
+.svc-row.is-on .svc-row__name { translate: clamp(0.5rem, 1.6vw, 1.75rem) 0; }
+.svc-row.is-on .svc-row__arrow { background: var(--ink-950); border-color: var(--ink-950); color: var(--white); }
+.svc-row.is-on .svc-row__arrow svg { transform: rotate(45deg); }
+.svc-list.has-on .svc-row:not(.is-on) .svc-row__in { opacity: 0.32; }
+
+/* letter roll on the lit row (structure from menu.css) */
+.svc-row.is-on .roll__a .ch { transform: translateY(-105%); }
+.svc-row.is-on .roll__b .ch { transform: translateY(0); }
+
+/* ---------- touch / narrow ---------- */
+@media (hover: none), (pointer: coarse) {
+  .svc-row__thumb { display: block; }
+  .svc-row.is-on .svc-row__thumb { transform: scale(1) rotate(0deg); }
+  .svc-row.is-on .svc-row__arrow { opacity: 0; }
+}
+@media (max-width: 900px) {
+  .svc-head { flex-direction: column; gap: 0.75rem; }
+  .svc-count { padding-top: 0; }
+  .svc-row__in {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 56px;
+    grid-template-areas: "num name side" "num desc side";
+    row-gap: 0.75rem; column-gap: 0.75rem; align-items: start;
+  }
+  .svc-row__name { font-size: clamp(1.3rem, 5.6vw, 2rem); }
+  .svc-row__num { padding-top: 0.3em; }
+  .svc-row__side { width: 56px; height: 56px; align-self: center; }
+  .svc-row__thumb { width: 56px; margin-top: -28px; }
+  .svc-row__arrow { width: 44px; height: 44px; inset: auto 0 auto auto; top: 6px; }
+  .svc-row__thumb { display: block; }
+}
+@media (max-width: 900px) and (hover: hover) and (pointer: fine) {
+  .svc-row__thumb { display: none; }
+}

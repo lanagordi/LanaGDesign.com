@@ -1,0 +1,105 @@
+:root {
+  --case-accent: #00edf1;
+  --case-backdrop: #070e18;
+  --case-shade: linear-gradient(135deg, #04112973, #02163b99);
+  --case-band: linear-gradient(128deg, #141922, #121316 56%, #11213d);
+  --case-halo: #036cfa4d;
+}
+
+.nav { pointer-events: none; }
+.nav__logo, .burger { pointer-events: auto; }
+/* Keep the fixed logo and menu readable when they slide back over the artwork. */
+.nav + main::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 40; pointer-events: none;
+  height: 112px; background: linear-gradient(var(--color-bg) 48%, transparent);
+  mask-image: linear-gradient(to right, black 16%, transparent 32% 68%, black 84%);
+  transition: transform .6s var(--ease-out);
+}
+.nav.is-hidden + main::before { transform: translateY(-110%); }
+.hero__lighting {
+  background:
+    radial-gradient(ellipse 33% 55% at 78% 76%, #036cfa50, transparent 88%),
+    radial-gradient(ellipse 50% 64% at 50% 68%, #223550, #10151c 62%, transparent),
+    linear-gradient(155deg, #0e1014, #06070a 64%);
+}
+.hero__mark { opacity: .175; filter: grayscale(.45); mask-image: linear-gradient(black 20%, #0001 95%); }
+.hero__stage { left: 62%; }
+.hero__device { filter: hue-rotate(222deg) saturate(1.45); }
+.hero__cover {
+  position: absolute; inset: 0; pointer-events: none;
+  background: url("media/site/film-cover.webp") center right / cover no-repeat;
+  transition: opacity .35s ease;
+}
+.hero__cover[hidden] { display: block; opacity: 0; }
+.hero__store-nav {
+  position: absolute; top: 5%; width: 86%; left: 7%; aspect-ratio: 1308 / 79;
+  border-radius: 999px;
+  background: url("media/site/navigation.webp") center / 100% 100% no-repeat;
+}
+.hero__store-logo { position: absolute; top: 41%; left: 7%; width: 50%; }
+.hero__film { object-position: 20% center; }
+.hero__display .player { right: auto; left: 4%; bottom: 6%; }
+.overview__text .text-link { color: var(--white); margin-top: 1.25rem; }
+.overview__text .text-link:hover { border-color: var(--case-accent); }
+.showcase__backdrop {
+  bottom: 16%; object-position: center bottom;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+.showcase__devices { width: min(64vw, 105svh, 1280px); }
+
+.brand__art {
+  overflow: clip; aspect-ratio: 1;
+  background: #02163b url("media/brand/light.webp") 40% center / cover no-repeat;
+}
+/* The visible mascot occupies the lower left of the transparent 535 × 833 frame. */
+.brand__art img {
+  position: absolute; width: 98%; left: 6%; bottom: 11%;
+  filter: drop-shadow(0 1rem 1rem #01080fab);
+}
+.brand__wordmark { background: radial-gradient(ellipse at 25% 115%, #122745, #10141b 90%); }
+.brand__identity { min-width: 0; }
+.palette button:focus-visible { outline-offset: -3px; outline-color: currentColor; }
+
+.snapshot { aspect-ratio: 1.6; }
+.snapshot img { height: 100%; object-fit: cover; object-position: top; transition: object-position 1s var(--ease-out); }
+.snapshot:is(:hover, :focus-visible) img { transform: none; object-position: 50% 55%; }
+.mobile__pair .phone > div { background: #f8fafd; }
+.mobile__pair .phone:last-child > div { background: #031534; }
+.mobile__pair .phone img { height: 94%; object-fit: cover; object-position: top; }
+.responsive__stage { background: radial-gradient(ellipse at 45% 55%, #162e55, #0d1119 75%); }
+/* Leave the right edge of the Hebrew interface visible throughout the tour. */
+.responsive__devices { width: min(82vw, 113svh, 1350px); }
+.responsive .phone { right: auto; left: 0; }
+.desktop { margin-left: auto; }
+.desktop__view { aspect-ratio: 1.6; }
+
+.viewer[data-view="brand"].is-zoomed img { width: max(130vw, 1200px); }
+
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .hero__stage { left: auto; }
+  .hero h1 { font-size: min(9vw, 6.5svh); }
+}
+@media (max-width: 740px) {
+  .nav + main::before { height: 94px; mask-image: none; background: linear-gradient(var(--color-bg) 59%, transparent); }
+  .showcase__devices { width: 98%; }
+  .responsive__devices { width: 92vw; }
+  .viewer[data-view="brand"].is-zoomed img { width: 960px; }
+}
+@media (max-width: 520px) {
+  .hero {
+    min-height: 568px; height: min(100svh, 205vw); grid-template-columns: 100%;
+    padding-top: max(170px, 22svh);
+  }
+  .hero__mark { top: max(82px, 14%); }
+  .hero h1 { font-size: min(10.8vw, 6.8svh); }
+  .hero__stage { width: min(113vw, 68svh); }
+  .hero__display .player { width: 38px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero { min-height: 0; height: max(100svh, 360px); padding: 0; }
+  .hero__stage { left: 63%; width: min(56vw, 100svh); }
+  .hero__mark { width: min(80vw, 140svh); top: 20%; }
+  .hero__copy { bottom: 18%; }
+  .hero h1 { font-size: 4vw; }
+  .eyebrow { font-size: min(1.4vw, .625rem); }
+}

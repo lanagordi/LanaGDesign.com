@@ -1,0 +1,192 @@
+/* The Montserrat specimen and wordmark belong to the product. Portfolio type comes from tokens.css. */
+@font-face {
+  font-family: Montserrat;
+  src: url("media/montserrat.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  --case-accent: #dd88ff;
+  --case-backdrop: #fff;
+  --case-shade: none;
+  --case-band: linear-gradient(132deg, #241529, #151318 48%, #36144e);
+}
+.nav { pointer-events: none; }
+.nav__logo, .burger { pointer-events: auto; }
+.nav + main::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 40; pointer-events: none;
+  height: 116px; background: linear-gradient(var(--color-bg) 60%, transparent);
+  mask-image: linear-gradient(to right, black 15%, transparent 28% 72%, black 85%);
+  transition: transform .6s var(--ease-out);
+}
+.nav.is-hidden + main::before { transform: translateY(-110%); }
+
+.hero__lighting {
+  background:
+    radial-gradient(ellipse 33% 55% at 80% 75%, #b549ed63, transparent 87%),
+    radial-gradient(ellipse 53% 62% at 54% 72%, #392344, #19131f 62%, transparent),
+    linear-gradient(158deg, #100e13, #070609 58%);
+}
+.hero__mark {
+  display: flex; align-items: center; justify-content: center; gap: .18em;
+  font: 800 min(10.7vw, 19svh)/1 Montserrat, sans-serif; letter-spacing: -.035em;
+  mask-image: linear-gradient(black 22%, #0002 99%); filter: none;
+  opacity: .18;
+}
+.hero__mark img { width: 1.38em; flex-shrink: 0; filter: invert(1) grayscale(1); }
+.hero__stage { left: 64%; width: min(56vw, 95svh); }
+.hero__device { filter: hue-rotate(-71deg) saturate(1.35); }
+.hero__display { background: #fff url("media/desktop.webp") center top / 100% auto no-repeat; }
+.hero__site { display: block; border: 0; transform-origin: top left; }
+.hero h1 { font-size: min(3.65vw, 7svh); }
+.hero h1 > span { padding-bottom: .04em; }
+.overview__text .text-link { margin-top: 1.25rem; color: var(--white); }
+.overview__text .text-link:hover { border-color: var(--case-accent); }
+
+/* The outer scene keeps the shared grow-in. The editor has its own perspective
+   so the four images tilt independently about their centers. */
+.showcase__scene {
+  display: block; height: auto; padding-top: 80px; color: var(--black);
+}
+.showcase__scene .showcase__backdrop { inset: 0; height: 100%; object-position: left top; }
+.showcase__scene header {
+  width: min(1200px, 100% - 20px); margin: 0 auto 24px; padding-block: 10px;
+}
+.showcase__scene h2 {
+  width: fit-content; padding-right: .35em; border-bottom: 1px solid;
+  font: var(--fw-h2) 48px/1 var(--font-h2);
+}
+.showcase__devices { width: 100%; filter: none; }
+.workspace { padding-inline: 40px; overflow: hidden; }
+.workspace__layers {
+  --panel: min(200px, 20%);
+  --panel-top: 72px;
+  position: relative; perspective: 1200px;
+  max-width: 1200px; margin: auto; padding-top: 40px;
+}
+.workspace__layers img {
+  pointer-events: none; transform: var(--tilt, none); transition: transform .1s ease;
+}
+.workspace__layers .settings, .workspace__layers .library, .workspace__layers .boxes {
+  position: absolute; top: var(--panel-top); width: var(--panel);
+}
+.workspace__layers .settings { left: 0; }
+.workspace__layers .library { left: var(--panel); }
+.workspace__layers .boxes { right: 0; width: calc(3 * var(--panel)); }
+@media (max-width: 1024px) {
+  .showcase__scene h2 { font-size: 32px; }
+  .workspace__layers { --panel: 100px; --panel-top: 60px; }
+}
+@media (max-width: 767px) {
+  .showcase__scene { padding: 40px 20px; }
+  .showcase__scene h2 { font-size: 24px; }
+  .workspace { padding-inline: 10px; transform: perspective(200px) rotateX(.5deg); }
+  .workspace__layers { --panel: min(50px, 20%); --panel-top: 20px; padding-top: 10px; }
+}
+
+.brand__art video { aspect-ratio: 1; object-fit: cover; }
+.brand__identity { min-width: 0; }
+.specimen {
+  display: grid; align-content: space-between; container-type: inline-size;
+  font-family: Montserrat, sans-serif; background: #19171c; padding: 6% 7%;
+}
+.specimen__name { font-size: 5cqw; font-weight: 600; letter-spacing: -.025em; }
+.specimen__type, .specimen__weights { display: grid; grid-template-columns: repeat(3, 1fr); }
+.specimen__type { line-height: 1; color: var(--case-accent); font-size: 19cqw; letter-spacing: -.07em; }
+.specimen__type span:nth-child(2) { font-weight: 600; }
+.specimen__type span:last-child { font-weight: 800; }
+.specimen__weights { font-size: clamp(.54rem, 2.35cqw, .83rem); letter-spacing: .08em; }
+.specimen__type span:nth-child(2), .specimen__weights span:nth-child(2) { text-align: center; }
+.specimen__type span:last-child, .specimen__weights span:last-child { text-align: right; }
+.palette button:focus-visible { outline-offset: -3px; outline-color: currentColor; }
+.board {
+  display: block; position: relative; margin: calc(2 * var(--gap)) auto 0;
+  cursor: zoom-in;
+}
+.board img { transition: filter .45s; }
+.board:hover img { filter: brightness(1.12); }
+
+.snapshot { aspect-ratio: 1.8; }
+.pages__row:first-child .snapshot { aspect-ratio: 2.03; }
+.pages__row:first-child .snapshot:nth-child(2) { aspect-ratio: 2.24; }
+@media (min-width: 741px) {
+  .pages__row:first-child { grid-template-columns: 2.03fr 2.24fr 2.03fr; }
+}
+.snapshot img { height: 100%; object-fit: cover; object-position: 50% 0; transition: object-position 1.2s var(--ease-out); }
+.snapshot:is(:hover, :focus-visible) img { transform: none; object-position: 50% 70%; }
+.viewer[data-view="brand"].is-zoomed img, .viewer[data-view="screens"].is-zoomed img { width: max(125vw, 1080px); }
+.viewer[data-view="brand"] [data-step] { display: none; }
+.responsive__stage { background: radial-gradient(ellipse at 50% 56%, #512765, #19131e 67%, #121014); }
+.responsive__devices { width: min(82vw, 114svh, 1350px); }
+.desktop__view { aspect-ratio: 1.66; }
+.responsive .phone > div { background: #fff; }
+
+/* Original films only connect to the external player after an explicit play. */
+.demo { position: relative; }
+.demo video { aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+.film { display: block; }
+.films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.campaign h3 { font: 400 clamp(1rem, 1.45vw, 1.375rem)/1.4 var(--font-sans); margin-top: .9rem; }
+.film__poster { position: relative; display: grid; place-items: center; background: black; overflow: hidden; }
+.film__poster img { opacity: .78; transition: transform .9s var(--ease-out), opacity .4s; }
+.film__poster span {
+  position: absolute; display: grid; place-items: center; width: clamp(46px, 4.3vw, 76px); aspect-ratio: 1;
+  background: #0b0618d9; border: 1px solid #fff9; border-radius: 50%; transition: background .3s, color .3s;
+}
+.film__poster span::before { content: ""; width: 31%; height: 33%; background: currentColor; clip-path: polygon(10% 0, 100% 50%, 10% 100%); }
+.film:is(:hover,:focus-visible) img { opacity: 1; transform: scale(1.05); }
+.film:is(:hover,:focus-visible) span { background: var(--case-accent); color: black; }
+html:has(.cinema[open]) { overflow: hidden; }
+.cinema {
+  width: min(94vw, 144svh, 1320px); border: 0; padding: 0;
+  background: var(--color-surface); color: var(--white);
+}
+.cinema::backdrop { background: #08060bea; }
+.cinema__bar { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem; }
+.cinema h2 { margin-right: auto; font: 400 1rem/1.4 var(--font-sans); }
+.cinema a { font-size: .84rem; color: var(--grey-200); }
+.cinema a:hover { color: var(--case-accent); }
+.cinema button {
+  flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+  cursor: pointer; border: 0; border-radius: 50%; background: var(--white);
+}
+.cinema button svg { width: 24px; height: 24px; stroke: black; stroke-width: 1.7; }
+.cinema__screen { aspect-ratio: 16 / 9; }
+.cinema iframe { width: 100%; height: 100%; display: block; border: 0; }
+
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .hero { grid-template-columns: 100%; }
+  .hero__stage { left: auto; width: min(97%, 72svh); }
+  .hero__mark { font-size: min(11.7vw, 10svh); top: max(100px, 14%); }
+  .hero h1 { font-size: min(8.3vw, 6.5svh); }
+}
+@media (max-width: 740px) {
+  .nav + main::before { height: 96px; mask-image: none; }
+  .brand__grid { grid-template-columns: minmax(0, 1fr); }
+  .specimen { padding-block: 5%; }
+  .palette button { font-size: clamp(.55rem, 2.5vw, .75rem); }
+  .board { margin-top: 2.3rem; }
+  .pages__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pages__row:first-child .snapshot:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+  .pages__row:last-child .snapshot:nth-child(2) { grid-column: 1 / -1; grid-row: 2; aspect-ratio: 1.52; }
+  .snapshot::after { width: 26px; font-size: 1.05rem; right: .4rem; top: .4rem; }
+  .responsive__devices { width: 92vw; }
+  .films { grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
+  .cinema__bar { padding: .55rem; gap: .6rem; }
+  .cinema h2 { font-size: .875rem; }
+  .cinema a { font-size: .75rem; }
+}
+@media (max-width: 520px) {
+  .hero { min-height: 568px; height: min(100svh, 205vw); padding-top: max(144px, 18svh); }
+  .hero__stage { width: min(113vw, 68svh); }
+  .hero h1 { font-size: 8.9vw; }
+  .eyebrow { font-size: .59rem; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero { min-height: 0; height: max(100svh, 360px); padding: 0; }
+  .hero__stage { left: 64%; width: min(56vw, 100svh); }
+  .hero__mark { font-size: min(10.7vw, 17svh); top: 19%; }
+  .hero__copy { bottom: 18%; }
+  .hero h1 { font-size: 3.65vw; }
+  .eyebrow { font-size: min(1.4vw, .625rem); }
+}

@@ -1,0 +1,27 @@
+/* Logo strip between the hero and the works.
+   White logos on transparent, full width, drifting slowly to the right in one endless line.
+   The edges fade into the page so the strip has no visible start or end. */
+
+.logos { position: relative; padding: clamp(2.5rem, 7vh, 5rem) 0 clamp(1rem, 4vh, 2.5rem); }
+.logos__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.logos__track { display: flex; width: max-content; will-change: transform; }
+.logos__set {
+  display: flex; align-items: center; flex: none; list-style: none; margin: 0; padding: 0 clamp(3rem, 7vw, 7.5rem) 0 0;
+  gap: clamp(3rem, 7vw, 7.5rem);
+}
+.logos__set li { display: flex; align-items: center; height: 56px; }
+.logos__set img {
+  height: var(--h, 40px); width: auto; max-width: none;
+  opacity: 0.6; transition: opacity 0.5s var(--ease-out);
+  user-select: none; -webkit-user-drag: none;
+}
+.logos__set li:hover img { opacity: 1; }
+
+@media (max-width: 900px) {
+  .logos__set li { height: 44px; }
+  .logos__set img { height: calc(var(--h, 40px) * 0.72); }
+}

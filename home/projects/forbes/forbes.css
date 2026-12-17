@@ -1,0 +1,274 @@
+:root {
+  --case-accent: #f12a31;
+  --case-backdrop: #171718;
+  --case-band: #000;
+  --case-shade: linear-gradient(160deg, #0c0d10dd, #0a0b0c80 50%, #09090afb);
+}
+.skip { position: fixed; top: 1rem; left: var(--gutter); z-index: 55; padding: .75rem; background: var(--black); }
+.skip:not(:focus) { transform: translateY(-200%); }
+.nav { pointer-events: none; }
+.nav__logo, .burger { pointer-events: auto; }
+.nav + main::before {
+  position: fixed; inset: 0 0 auto; z-index: 40; height: 112px; pointer-events: none;
+  content: ""; background: linear-gradient(#09090ae6 40%, transparent);
+  mask-image: linear-gradient(to right, black 16%, transparent 32% 68%, black 84%);
+  transition: transform .6s var(--ease-out);
+}
+.nav.is-hidden + main::before { transform: translateY(-110%); }
+main img[hidden] { display: none; }
+
+/* The masthead and the foreground still move on separate planes. */
+.hero__lighting {
+  inset: -26px -30px;
+  background:
+    radial-gradient(ellipse 34% 63% at 82% 82%, #9e152557, transparent 88%),
+    radial-gradient(ellipse 57% 65% at 52% 70%, #36383e, #151619 62%, transparent),
+    linear-gradient(118deg, #101011, #070708 70%);
+}
+.hero__mark {
+  width: min(78vw, 132svh); top: 13%; opacity: .17;
+  mask-image: linear-gradient(black 18%, #0003 95%);
+}
+.hero h1 { font-size: min(5.25vw, 9.25svh); line-height: 1.03; }
+.hero__copy { bottom: 23%; }
+.hero__stage { left: 61%; width: min(58vw, 100svh); }
+.hero__still { position: relative; aspect-ratio: 1 / .647; }
+.hero__device {
+  position: relative; display: block; width: 90%; margin-inline: auto;
+  filter: drop-shadow(0 4px 4px #000a);
+}
+.hero__device .player { left: 14.5%; bottom: 13%; width: clamp(28px, 2.6vw, 42px); }
+.events-device { display: block; position: relative; aspect-ratio: 1083 / 610; }
+.events-device:focus-visible { outline-offset: .5rem; }
+/* Screen positions correspond to the bezels in the 1083 × 610 device image. */
+.events-screen { position: absolute; display: block; overflow: clip; background: #000; }
+.events-screen--laptop {
+  inset: 4.7% 12.8% 10.1% 12.55%; border-radius: .8%;
+}
+.events-screen--phone {
+  inset: 35% .1% .25% 82%; border-radius: 18% / 9%;
+  border: clamp(2px, .29vw, 5px) solid #060606; box-shadow: 0 0 0 1px #777, -3px 0 8px #0006;
+  border-top-width: min(1vw, 1.75svh);
+}
+/* The first spine starts 128px into the 724px transparent frame. */
+.hero__issues {
+  position: absolute; top: 69%;
+  mask-image: linear-gradient(black 19%, #000a 50%, transparent 88%);
+}
+
+/* Keep the venue and laptop still while the pages travel inside the screens. */
+.events-tour { --case-shade: linear-gradient(#0c090b55, #09090bbd); }
+.events-tour.is-pinned { height: 315svh; }
+.events-tour.is-pinned .showcase { position: sticky; top: 0; }
+.events-tour.is-pinned .showcase__scene { height: 100svh; }
+.events-tour .showcase__devices { width: min(73vw, 121svh, 1320px); }
+.events-tour .responsive__meter { position: absolute; bottom: 7%; background: #fff4; }
+@media (prefers-reduced-motion: no-preference) {
+  .events-tour .responsive__meter { visibility: visible; }
+}
+
+/* Rotate the rails so the screens move parallel to their edges. */
+.pages { background: var(--case-band); padding-top: calc(var(--chapter-gap) * .4); }
+.pages .chapter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.pages__band { padding: 6.5% 4%; grid-template-columns: minmax(0, 1fr); }
+.pages__rail { rotate: -6deg; overflow-x: auto; scrollbar-width: thin; }
+.pages__band.is-scrolling .pages__rail { overflow: visible; }
+.pages__row { display: flex; width: max-content; rotate: none; }
+/* Let the browser bring each screen into view as keyboard focus moves. */
+.pages__band.is-scrolling .pages__rail:has(:focus-visible) { overflow-x: auto; scrollbar-width: none; }
+.pages__row:has(:focus-visible) { transform: none !important; }
+.pages .snapshot:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.pages .snapshot {
+  flex: none; width: 31vw; aspect-ratio: 1.6;
+  background: #000; box-shadow: 0 0 0 1px #ffffff26;
+}
+.pages .snapshot img {
+  height: 100%; object-fit: cover; object-position: top;
+  transition: object-position 1.25s var(--ease-out), scale .65s var(--ease-out);
+}
+.pages .snapshot:is(:hover, :focus-visible) img { transform: none; object-position: 50% 14%; scale: 1.025; }
+.pages .snapshot:focus-visible::after { opacity: 1; }
+
+/* A spread with two independently sized pages, kept in sync on scroll. */
+.edition .showcase__scene { height: auto; gap: clamp(2rem, 5svh, 4rem); padding: 6svh 0; }
+.edition .showcase__backdrop { filter: grayscale(.72); }
+.edition .h2 { text-align: center; font-size: clamp(2rem, min(4vw, 6svh), 4rem); width: 90%; }
+.edition .showcase__devices {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap);
+  width: min(88vw, 153svh, 1520px);
+}
+.edition__page { display: block; aspect-ratio: auto; align-self: start; }
+.edition__page img { transition: none; }
+.edition__page:is(:hover, :focus-visible) img { transform: none; }
+.edition__page:focus-visible::after { opacity: 1; }
+.edition__progress { display: none; height: 2px; width: min(14rem, 35vw); background: #ffffff42; }
+.edition__progress i { display: block; height: 100%; transform-origin: left; background: var(--case-accent); }
+.edition.is-touring { height: 210svh; }
+.is-touring .showcase { position: sticky; top: 0; }
+.is-touring .showcase__scene { height: 100svh; align-content: center; }
+.is-touring .edition__page { height: min(64svh, 46vw, 800px); }
+.is-touring .edition__progress { display: block; }
+
+/* Two views of the site, framed separately from the original 1083 × 610 mockup. */
+.doctors {
+  display: grid; place-items: center; overflow: clip; margin: 0;
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+  background: radial-gradient(ellipse at 38% 63%, #31405b, #161b23 54%, #101113 91%);
+}
+.doctors__screens {
+  width: min(86vw, 125svh, 1190px); display: grid; align-items: center;
+  grid-template-columns: 73% 22%; gap: 5%;
+}
+.doctors .desktop { width: 100%; }
+.doctors .desktop__view, .doctors__mobile { position: relative; overflow: hidden; background: #000; }
+.doctors .desktop__view { aspect-ratio: 690 / 516; }
+.doctors img { position: absolute; max-width: none; }
+.doctors .desktop img {
+  width: calc(1083 / 690 * 100%); left: calc(-194 / 690 * 100%); top: calc(-31 / 516 * 100%);
+}
+.doctors__mobile {
+  aspect-ratio: 194 / 396; border-radius: 18% / 9%;
+  box-shadow: 0 1.5vw 3vw #0009, 0 0 0 1px #ffffff38;
+}
+.doctors__mobile img {
+  width: calc(1083 / 194 * 100%); left: calc(-888 / 194 * 100%); top: calc(-213 / 396 * 100%);
+}
+
+/* Keep both photos in the same full-width frame as they crossfade. */
+.billboard { position: relative; margin-inline: 0; margin-bottom: 0; height: clamp(44vw, 85svh, 50vw); overflow: clip; }
+.billboard__slides { position: absolute; inset: 0; }
+.billboard img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.billboard img:first-child { object-position: center 56%; }
+.billboard img:last-child { transition: opacity .65s ease-in-out; }
+.billboard img:last-child[aria-hidden="true"] { opacity: 0; }
+.billboard__next { position: absolute; inset: 0; }
+.billboard__next:focus-visible { outline-offset: -4px; }
+.billboard .player { width: 44px; right: var(--gutter); bottom: var(--gutter); background: #090909ad; }
+.billboard .player:hover { color: #111; background: #fff; }
+
+/* The social posts use the same manual carousel as D-Robotics. */
+#social-media { scroll-margin-top: 7rem; }
+.post { background: transparent; margin: 0; }
+.creatives .post { aspect-ratio: 365 / 489; overflow: clip; border-radius: 3.5% / 2.6%; }
+.creatives.is-carousel .reel__stage > a { width: min(32%, 48svh, 365px); }
+.creatives .post:not([aria-current])::after { display: none; }
+
+/* The four square panels and the reel share the header and footer of post 1. */
+.social-card { background: url("media/post-1.png") center / cover; }
+.social-card > img, .social-card .social-panel {
+  position: absolute; top: 13.9%; width: 100%; height: 75.3%;
+}
+.social-card[data-reel-video] img { object-fit: cover; object-position: 50% 36.2%; }
+/* The four 300px panels at y=129 get 1% extra bleed to hide adjacent pixels. */
+.social-panel { display: block; overflow: clip; background: #080808; }
+.social-panel img, .viewer[data-view="campaign"] .social-panel img {
+  position: absolute; left: calc(-3.03 * var(--panel) - .5%); top: -43.93%;
+  width: 404%; height: 223.55%; max-width: none; max-height: none;
+}
+.social-card[data-reel-video]::before {
+  content: ""; position: absolute; z-index: 1; inset: 50% auto auto 50%; translate: -50% -50%;
+  width: 16%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #fffa;
+  background: #000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M5 2L18 10 5 18Z'/%3E%3C/svg%3E") 52% center / 47% no-repeat;
+}
+.viewer [hidden] { display: none; }
+.viewer .viewer__canvas video {
+  width: min(100%, 356px, (100dvh - 9rem) * .48); height: auto; border-radius: 10% / 5%;
+}
+.viewer__art:not(.social-panel) { display: contents; }
+.viewer .social-panel {
+  position: relative; margin-inline: auto;
+  width: min(100%, 75svh, 560px); aspect-ratio: 1;
+}
+.viewer.is-zoomed .social-panel { width: min(145vw, 850px); }
+
+/* The two source boards contain the same rectangular ad at different scales. */
+.ads, .newsletter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.ads__test { width: min(70%, 400px); margin: auto; }
+.compare {
+  --split: 48%;
+  position: relative; aspect-ratio: 287 / 240; background: #111;
+  box-shadow: 0 14px 45px #0009;
+}
+.compare__ad, .compare__map { position: absolute; inset: 0; overflow: clip; }
+.compare__map { clip-path: inset(0 0 0 var(--split)); }
+.compare img { position: absolute; max-width: none; height: auto; }
+/* Match the magazine edges and red rule despite the different ad margins. */
+.compare__ad img { width: calc(783 / 209 * 100%); left: calc(-11 / 209 * 100%); top: calc(-8 / 175 * 100%); }
+.compare__map img { width: calc(480 / 287 * 100%); left: calc(-1 / 287 * 100%); top: calc(-82 / 240 * 100%); }
+.compare__line {
+  position: absolute; inset-block: 0; left: var(--split); width: 2px; translate: -50%;
+  background: var(--white); pointer-events: none;
+}
+.compare__line svg {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: 44px; height: 44px; padding: 6px; background: white; color: #111;
+  border-radius: 50%; box-shadow: 0 2px 12px #0006; transition: scale .3s var(--ease-out);
+}
+.compare:has(input:focus-visible) { outline: 2px solid white; outline-offset: 6px; }
+.compare:hover svg { scale: 1.09; }
+.compare input {
+  appearance: none; opacity: 0; cursor: ew-resize; touch-action: pan-y;
+  position: absolute; top: 0; left: -22px; width: calc(100% + 44px); height: 100%; margin: 0;
+}
+.compare input::-webkit-slider-thumb { appearance: none; width: 44px; height: 44px; }
+.compare input::-moz-range-thumb { width: 44px; height: 44px; border: 0; }
+.compare__key {
+  margin-top: 1.25rem; display: flex; justify-content: space-between;
+  color: var(--color-text-body); font-size: .6875rem;
+}
+.ads__test .text-link { margin-top: 2rem; }
+.newsletter .chapter { display: block; margin-bottom: 0; }
+.newsletter p { margin-top: 2rem; max-width: 40ch; }
+.newsletter img { border-radius: .5rem; }
+.viewer.is-zoomed:is([data-view="campaign"], [data-view="print"]) .viewer__art:not(.social-panel) img {
+  width: min(140vw, 1040px);
+}
+
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .hero {
+    grid-template-columns: 100%; min-height: 0; height: min(100svh, 208vw);
+    padding-top: min(28svh, 44vw);
+  }
+  .hero__copy { bottom: auto; }
+  .hero h1 { font-size: min(14.5vw, 8svh); }
+  .hero__stage { left: auto; width: min(101%, 70svh); }
+  .hero__mark { width: min(88%, 60svh); top: 11%; }
+  .hero__cue { display: none; }
+}
+@media (max-width: 960px) {
+  .events-tour .showcase__devices { width: min(94vw, 118svh); }
+  .ads__test { width: 82%; }
+  .newsletter p { margin-right: 1rem; }
+}
+@media (max-width: 740px) {
+  .nav + main::before { height: 94px; mask-image: none; }
+  .hero__mark { top: max(90px, 13%); }
+  .hero__copy { padding-top: 1.5rem; }
+  .pages__rail { rotate: -4deg; }
+  .pages .snapshot { width: 62vw; }
+  .pages .snapshot::after { top: .5rem; right: .5rem; width: 26px; font-size: 1.1rem; }
+  .edition .showcase__devices { grid-template-columns: 100%; width: min(88vw, 480px); }
+  .edition .showcase__backdrop { object-position: 66% center; }
+  .doctors__screens { width: min(90vw, 520px); grid-template-columns: 1fr; gap: 2rem; }
+  .doctors__mobile { width: min(57%, 230px); justify-self: center; }
+  .billboard { height: 68vw; }
+  .billboard img:last-child { object-position: 26% center; }
+  .billboard .player { right: .75rem; bottom: .75rem; }
+  .creatives.is-carousel .reel__stage > a { width: min(65%, 295px); }
+  .events-tour .showcase__scene { height: clamp(320px, 100vw, 68svh); }
+  .ads, .newsletter { grid-template-columns: 100%; gap: 2.5rem; }
+  .ads__test { width: min(90%, 360px); }
+  .ads__test .text-link { margin-top: 1rem; }
+  .newsletter p { margin: 1.6rem 0 0; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero { height: max(100svh, 350px); min-height: 0; padding: 0; }
+  .hero__mark { top: 18%; width: min(76vw, 124svh); }
+  .hero__stage { width: min(57vw, 98svh); left: 63%; }
+  .hero__copy { bottom: 17%; padding: 0; }
+  .hero h1 { font-size: 4.9vw; }
+  .eyebrow { font-size: min(1.4vw, .625rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pages .snapshot:is(:hover, :focus-visible) img { object-position: top; scale: 1; }
+}

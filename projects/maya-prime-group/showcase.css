@@ -1,0 +1,128 @@
+:root.showcase {
+  --head: 0px;
+  background: #080f0c;
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #435449 #0b140f;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.studio-runway {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+}
+
+.studio-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  direction: ltr;
+  background:
+    radial-gradient(ellipse 52% 72% at 51% 52%, #2e4234 0%, #1b2b21 48%, #101d16 76%, transparent 100%),
+    radial-gradient(ellipse at 47% 91%, #16271e, #060e0a 67%, #040907);
+}
+
+.studio-art {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(113.6vw, 192.04vh);
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  transform-origin: 0 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.camera-ready .studio-art {
+  inset: 0 auto auto 0;
+  width: 1738px;
+  height: 905px;
+  will-change: transform;
+}
+
+.studio-enter {
+  position: absolute;
+  bottom: max(21px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  direction: rtl;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 18px;
+  border: 1px solid #e5ebd63b;
+  border-radius: 99px;
+  background: #0a150fe0;
+  color: #f5f1e7;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity .2s, background .2s, border-color .2s;
+}
+
+.studio-enter:hover,
+.studio-enter:focus-visible {
+  background: #1a2d22;
+  border-color: #c1cfb8a6;
+}
+
+.studio-enter:focus-visible { outline-offset: 4px; }
+.studio-enter svg { width: 13px; height: 17px; }
+.studio-moving .studio-enter:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.studio-moving .studio-enter.direct-entry { opacity: 1; pointer-events: auto; }
+
+#landing {
+  position: relative;
+  isolation: isolate;
+}
+
+.showcase #project { min-height: 100dvh; }
+.showcase .story-screen { height: 100dvh; min-height: 0; }
+.showcase[data-view="studio"] .story { background: transparent; }
+.showcase[data-view="studio"] .story-screen {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.showcase[data-view="studio"] :is(.page-rail, .quick-contact) { visibility: hidden; }
+.showcase[data-view="studio"] .page-rail { opacity: 0; }
+.showcase[data-view="project"] .studio-stage { visibility: hidden; }
+
+@media (max-aspect-ratio: 1/1) {
+  .studio-stage {
+    background:
+      radial-gradient(ellipse 80% 31% at 51% 49%, #2b4031, #17271d 55%, transparent 100%),
+      linear-gradient(155deg, #08110c, #060d09 65%, #0a140e);
+  }
+  .studio-art {
+    width: min(105.98vw, 192.04vh);
+    top: 48%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    mask-image: linear-gradient(#000 84%, #000e 93%, transparent);
+  }
+  .studio-enter { bottom: max(8svh, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-enter { transition: none; }
+}
+
+@media print {
+  .studio-runway { display: none; }
+  .showcase .story-screen { transform: none !important; clip-path: none !important; opacity: 1 !important; }
+}

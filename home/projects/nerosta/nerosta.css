@@ -1,0 +1,24 @@
+:root {
+  --case-accent: #bc2030;
+  --case-meter: #d33142;
+  --case-backdrop: #28201c;
+  --case-shade: linear-gradient(#100c0a4f, #0e0c09a3);
+  --case-band: linear-gradient(132deg, #1d1d1e, #141414 62%, #231719);
+  --case-halo: #66111d7a;
+}
+.hero__lighting {
+  background:
+    radial-gradient(ellipse 32% 56% at 78% 75%, #a0131d53, transparent 88%),
+    radial-gradient(ellipse 50% 66% at 50% 67%, #373739 0%, #151516 62%, transparent 100%),
+    linear-gradient(160deg, #101011, #070708 55%);
+}
+.hero__film { filter: brightness(.72); }
+#social-media { scroll-margin-top: clamp(6.25rem, var(--chapter-gap), 9rem); }
+.hero__store-nav {
+  position: absolute; top: 0; width: 100%; height: 7.8%;
+  background: url("media/site/home.webp") center top / 100% auto no-repeat;
+}
+.hero__store-logo {
+  position: absolute; top: 50%; left: 50%; width: 48%; translate: -50% -50%;
+  filter: drop-shadow(0 1px 12px #0009);
+}
