@@ -29,7 +29,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   title.textContent = link.dataset.name || link.querySelector('h2, h3').textContent;
   image.src = link.href;
-  image.alt = title.textContent + ' on a laptop and phone';
+  image.alt = link.querySelector('img')?.alt || title.textContent + ' on a laptop and phone';
   dialog.showModal();
 });
 

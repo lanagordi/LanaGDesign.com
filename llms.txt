@@ -1,0 +1,29 @@
+# Lana Gordiievska — LanaG design
+
+> Lana Gordiievska is a creative art director and UI/UX designer based in Tel Aviv. She designs brand identities, builds websites and creates digital campaigns for AI startups, technology companies and consumer brands.
+
+## Portfolio
+
+- [Home and services](https://lanagordi.github.io/LanaGDesign.com/): Branding, UI/UX, web development, graphic design, social media and campaigns.
+- [About Lana](https://lanagordi.github.io/LanaGDesign.com/about.html): Experience, design practice and tools.
+- [Projects](https://lanagordi.github.io/LanaGDesign.com/projects.html): Browse work by discipline.
+- [Full portfolio text](https://lanagordi.github.io/LanaGDesign.com/llms-full.txt): Services, background, eight case studies and contact details in one Markdown file.
+
+## Case studies
+
+- [Relementify](https://lanagordi.github.io/LanaGDesign.com/home/projects/relementi/): Elementor plugin identity, more than 1,000 widget presets, website and product films.
+- [D-Robotics Israel](https://lanagordi.github.io/LanaGDesign.com/home/projects/drobotics/): Visual identity, Hebrew robot catalog, mobile design and social campaigns.
+- [Forbes Israel](https://lanagordi.github.io/LanaGDesign.com/home/projects/forbes/): Live events, editorial experiences and the 2025 Best Doctors campaign.
+- [R&G AI Cybersecurity](https://lanagordi.github.io/LanaGDesign.com/home/projects/cyber/): Responsive eagle logo, brand guidelines, launch film and signage.
+- [Elssway](https://lanagordi.github.io/LanaGDesign.com/home/projects/ellsway/): Website redesign and illustrations explaining wireless vehicle charging.
+- [Nerosta Industries](https://lanagordi.github.io/LanaGDesign.com/home/projects/nerosta/): E-commerce for professional kitchens and home cooks.
+- [Empress Diamonds](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.
+- [Creative Showcase](https://lanagordi.github.io/LanaGDesign.com/home/projects/creatives/): Short films, paid ads and social artwork across multiple brands.
+
+## Contact
+
+- [Email Lana](mailto:Lana1Gordi@gmail.com): Project inquiries and collaborations.
+- [LinkedIn](https://www.linkedin.com/in/lana-gordiievska/): Professional profile.
+- [Behance](https://www.behance.net/lanagordiievska): Design portfolio.
+- [Dribbble](https://dribbble.com/Lana___G): Selected design work.
+- [Instagram](https://www.instagram.com/lana_uiuxdesign/): Social portfolio.
