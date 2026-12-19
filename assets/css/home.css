@@ -396,9 +396,34 @@ html:has(.project-preview[open]) { overflow: hidden; }
 
 /* Contact and footer */
 .site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   background: linear-gradient(var(--ink-900), var(--ink-950) 48%, var(--black));
   color: var(--white);
   font-size: clamp(1rem, 1.35vw, 1.25rem);
+}
+/* A diffuse reflection under the content. The signature has its own light. */
+.pointer-light {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: -1;
+  pointer-events: none;
+  width: clamp(26rem, 52vw, 52rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    radial-gradient(closest-side, #ffffff11, #ffffff09 42%, transparent),
+    linear-gradient(117deg, transparent 34%, #ffffff09 50%, transparent 66%);
+  mask-image: radial-gradient(closest-side, #000 16%, transparent);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.pointer-light.is-visible { opacity: 1; }
+.site-footer:has(.footer-mark.is-tracking) .pointer-light { opacity: 0; }
+.home-hero .pointer-light { width: clamp(32rem, 65vw, 64rem); }
+@media (prefers-reduced-motion: reduce) {
+  .pointer-light { display: none; }
 }
 .site-footer__invite, .site-footer__links, .site-footer__bottom {
   margin-inline: max(var(--gutter), (100% - 1320px) / 2);
@@ -414,7 +439,7 @@ html:has(.project-preview[open]) { overflow: hidden; }
   margin-bottom: clamp(1.5rem, 2.35vw, 2.5rem);
 }
 
-/* The light face wipes across the same link, keeping its type legible mid-fill. */
+/* Both faces stay aligned as the silver rises. The link is the only hit target. */
 .contact-glass {
   position: relative;
   display: inline-grid;
@@ -433,6 +458,7 @@ html:has(.project-preview[open]) { overflow: hidden; }
   -webkit-tap-highlight-color: transparent;
 }
 .contact-glass__face {
+  pointer-events: none;
   grid-area: 1 / 1;
   display: flex;
   align-items: center;
@@ -448,10 +474,11 @@ html:has(.project-preview[open]) { overflow: hidden; }
 .contact-glass__face[aria-hidden] {
   color: var(--ink-950);
   background: linear-gradient(150deg, var(--white), var(--grey-200) 66%, var(--paper));
-  clip-path: circle(0% at var(--enter-x, 50%) var(--enter-y, 100%));
+  clip-path: ellipse(85% var(--fill-height, 0%) at 50% 100%);
 }
-.contact-glass:is(:focus-visible, :active, .is-hovered) .contact-glass__face[aria-hidden] {
-  clip-path: circle(145% at var(--enter-x, 50%) var(--enter-y, 100%));
+.contact-glass:is(:focus-visible, :active) { --fill-height: 116%; }
+@media (hover: hover) and (pointer: fine) {
+  .contact-glass:hover { --fill-height: 116%; }
 }
 .contact-glass::after {
   content: "";
@@ -459,23 +486,22 @@ html:has(.project-preview[open]) { overflow: hidden; }
   pointer-events: none;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(50% 140% at var(--x, 23%) var(--y, -14%), #fff3, transparent 84%);
+  background: radial-gradient(50% 140% at 23% -14%, #fff3, transparent 84%);
   box-shadow: inset 0 1px 2px #ffffff47;
-  mix-blend-mode: screen;
 }
 .contact-glass::before {
   content: "";
   position: absolute;
+  pointer-events: none;
   inset: 0;
   border-radius: inherit;
   border: 1px solid #fff;
-  mask-image: radial-gradient(34% 125% at var(--x, 23%) var(--y, 0%), #000, transparent);
+  mask-image: radial-gradient(34% 125% at 23% 0%, #000, transparent);
 }
 .site-footer__links {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 2rem clamp(3rem, 8vw, 9rem);
-  border-top: 1px solid #ffffff55;
   padding-block: clamp(2rem, 3vw, 3.5rem);
 }
 .site-footer__brand a { display: inline-block; vertical-align: top; }
@@ -509,7 +535,7 @@ html:has(.project-preview[open]) { overflow: hidden; }
 .site-footer__invite h2 a { transition: color var(--dur-base); }
 .site-footer__invite h2 a:hover { color: var(--grey-200); }
 
-/* All reflected light is clipped below the credit row. */
+/* Fade the beam before it reaches the rule above the credits. */
 .site-footer__signature {
   position: relative;
   isolation: isolate;
@@ -534,13 +560,13 @@ html:has(.project-preview[open]) { overflow: hidden; }
   inset: -20% -46%;
   background: linear-gradient(117deg, transparent 35%, #ffffff26 43%, #ffffff80 48%,
     #fff 50%, #ffffff66 52.5%, #ffffff0a 59%, transparent 64%);
-  mask-image: linear-gradient(transparent 14%, #0004 42%, #000 85%);
+  mask-image: linear-gradient(transparent 14%, #0004 42%, #000 80%, transparent 95%);
   opacity: .077;
   transition: opacity .65s var(--ease-out);
 }
 .footer-mark__halo {
   inset: 0 -50% -50%;
-  mask-image: linear-gradient(transparent, #000 33%);
+  mask-image: linear-gradient(transparent, #000 33%, #000 62%, transparent 75%);
   opacity: 0;
   transition: opacity .5s var(--ease-out);
 }
@@ -607,8 +633,6 @@ html:has(.project-preview[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .contact-glass { transition: transform 160ms var(--ease-out); }
   .contact-glass:active { transform: scale(.97); }
-  .contact-glass__face[aria-hidden] { transition: clip-path var(--dur-base) var(--ease-out); }
-  .contact-glass svg { transition: transform 250ms var(--ease-out); }
-  .contact-glass:is(:focus-visible, :active, .is-hovered) svg { transform: translate(1px, -1px); }
+  .contact-glass__face[aria-hidden] { transition: clip-path .5s ease-in-out; }
 }
 @media (scripting: none) { .site-footer__signature { display: none; } }

@@ -1,35 +1,57 @@
-// The content and links remain in the HTML. Enhance only the glass and signature.
+// The portfolio links and contact action work without these visual effects.
 (() => {
   const footer = document.querySelector('.site-footer');
   if (!footer) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
-  const mail = footer.querySelector('.contact-glass');
-  const fill = mail.querySelector('.contact-glass__face').cloneNode(true);
+  const button = footer.querySelector('.contact-glass');
+  const fill = button.querySelector('.contact-glass__face').cloneNode(true);
   fill.setAttribute('aria-hidden', 'true');
-  mail.append(fill);
+  button.append(fill);
 
-  function reflect(event) {
-    if (event.pointerType === 'touch' || !fine.matches) return;
-    const rect = mail.getBoundingClientRect();
-    const x = 100 * (event.clientX - rect.left) / rect.width + '%';
-    const y = 100 * (event.clientY - rect.top) / rect.height + '%';
-    if (event.type === 'pointerenter') {
-      mail.style.setProperty('--enter-x', x);
-      mail.style.setProperty('--enter-y', y);
-      mail.classList.add('is-hovered');
+  // Move just the pool of light, and stop requesting frames once it catches up.
+  function addLight(section) {
+    const light = document.createElement('span');
+    light.className = 'pointer-light';
+    light.setAttribute('aria-hidden', 'true');
+    section.prepend(light);
+    let x, y, targetX, targetY, frame, last;
+
+    function paint(now) {
+      const ease = last ? 1 - Math.exp(-Math.min(now - last, 50) / 100) : 1;
+      x += (targetX - x) * ease;
+      y += (targetY - y) * ease;
+      light.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      last = now;
+      frame = Math.hypot(targetX - x, targetY - y) > .25 ? requestAnimationFrame(paint) : 0;
     }
-    if (reduced.matches) return;
-    mail.style.setProperty('--x', x);
-    mail.style.setProperty('--y', y);
+    function follow(event) {
+      if (!fine.matches || reduced.matches || event.pointerType === 'touch') return;
+      const rect = section.getBoundingClientRect();
+      targetX = event.clientX - rect.left;
+      targetY = event.clientY - rect.top;
+      if (!last) {
+        x = targetX;
+        y = targetY;
+        light.classList.add('is-visible');
+      }
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    function hide() {
+      if (!last && !frame) return;
+      if (frame) cancelAnimationFrame(frame);
+      frame = last = 0;
+      light.classList.remove('is-visible');
+    }
+    section.addEventListener('pointermove', follow, { passive: true });
+    section.addEventListener('pointerleave', hide);
+    section.addEventListener('pointercancel', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('blur', hide);
+    reduced.addEventListener('change', hide);
+    fine.addEventListener('change', hide);
   }
-  mail.addEventListener('pointerenter', reflect);
-  mail.addEventListener('pointermove', reflect);
-  mail.addEventListener('pointerleave', () => {
-    mail.classList.remove('is-hovered');
-    mail.style.removeProperty('--x');
-    mail.style.removeProperty('--y');
-  });
+  document.querySelectorAll('.home-hero, .site-footer').forEach(addLight);
 
   // Reuse the eleven paths already in the header. Only the lower layer accepts
   // pointer hits. The upper one adds a soft reflection to the same contours.
