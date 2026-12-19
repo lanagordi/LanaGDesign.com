@@ -6,6 +6,24 @@
 
 /* Keep the tall portrait from creating a second scroll position inside the hero. */
 .home-hero { overflow: clip; }
+.home-hero .a-cta .mail {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  color: var(--color-text-body);
+}
+.home-hero .a-cta .mail span { font: 1.4em/1 system-ui, sans-serif; }
+.home-hero .a-cta .mail:hover { color: var(--white); }
+@media (max-width: 900px) {
+  .home-hero .a-cta { flex-direction: row; align-items: center; gap: clamp(.65rem, 4vw, 1.35rem); }
+  .home-hero .a-cta .mail {
+    padding: 0 .65em;
+    background: #0a0a0ac9;
+    border-radius: 999px;
+    font-size: clamp(.625rem, 2.9vw, .75rem);
+  }
+}
 
 /* Fade the two corners under the fixed logo and menu during the dissolve. */
 .home-hero::before {
@@ -487,7 +505,9 @@ html:has(.project-preview[open]) { overflow: hidden; }
 }
 .site-footer__bottom a { position: relative; display: inline-flex; align-items: center; gap: .55em; }
 .site-footer__bottom a::before { content: ""; position: absolute; inset: -.875rem -.25rem; }
-.site-footer a:not(.contact-glass):hover { text-decoration: underline; text-underline-offset: .3em; }
+.site-footer :is(.site-footer__links, .site-footer__bottom) a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.site-footer__invite h2 a { transition: color var(--dur-base); }
+.site-footer__invite h2 a:hover { color: var(--grey-200); }
 
 /* All reflected light is clipped below the credit row. */
 .site-footer__signature {
@@ -499,6 +519,7 @@ html:has(.project-preview[open]) { overflow: hidden; }
 .footer-mark {
   position: relative;
   width: min(57vw, 800px);
+  container-type: inline-size;
   aspect-ratio: 137 / 58;
   margin-inline: auto;
   touch-action: pan-y pinch-zoom;
@@ -510,21 +531,28 @@ html:has(.project-preview[open]) { overflow: hidden; }
   pointer-events: none;
 }
 .footer-mark__beam {
-  inset: -3% -46% -20%;
+  inset: -20% -46%;
   background: linear-gradient(117deg, transparent 35%, #ffffff26 43%, #ffffff80 48%,
     #fff 50%, #ffffff66 52.5%, #ffffff0a 59%, transparent 64%);
-  mask-image: linear-gradient(transparent, #0004 32%, #000 88%);
+  mask-image: linear-gradient(transparent 14%, #0004 42%, #000 85%);
   opacity: .077;
   transition: opacity .65s var(--ease-out);
 }
 .footer-mark__halo {
-  left: 0;
-  top: 0;
-  width: 73%;
-  aspect-ratio: 1;
+  inset: 0 -50% -50%;
+  mask-image: linear-gradient(transparent, #000 33%);
   opacity: 0;
-  background: radial-gradient(closest-side, #fff, #ffffff78 35%, transparent);
   transition: opacity .5s var(--ease-out);
+}
+.footer-mark__halo::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 0;
+  width: 73cqw;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #fff, #ffffff78 35%, transparent);
+  transform: var(--position, translate(0)) translate(-50%, -50%);
 }
 .footer-mark.is-tracking .footer-mark__beam { opacity: .14; }
 .footer-mark.is-tracking .footer-mark__halo { opacity: .115; }
@@ -543,7 +571,7 @@ html:has(.project-preview[open]) { overflow: hidden; }
   vector-effect: non-scaling-stroke;
   stroke-width: clamp(1px, .1vw, 1.45px);
 }
-.footer-mark path:nth-child(n+6) { stroke-width: clamp(.65px, .072vw, 1.05px); }
+.footer-mark path:nth-child(n+6) { stroke-width: clamp(.76px, .072vw, 1.05px); }
 .footer-mark__outline path {
   pointer-events: all;
   stroke: var(--grey-500);

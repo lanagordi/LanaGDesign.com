@@ -64,7 +64,7 @@
     const drift = !reduced.matches && !point;
     if (drift) time += dt;
     const idle = .55 + .095 * Math.sin(time * .21);
-    const aim = point ? point.x + slope * (point.y - .5) : idle;
+    const aim = reduced.matches ? .55 : point ? point.x + slope * (point.y - .5) : idle;
     beamX = ease(beamX, aim, .055);
     intensity = ease(intensity, point ? 1 : 0, .09);
     if (point) {
@@ -72,13 +72,14 @@
       y = ease(y, point.y, .16);
       reflection.style.setProperty('--x', 100 * x + '%');
       reflection.style.setProperty('--y', 100 * y + '%');
-      halo.style.transform = `translate3d(${100 * x / .73}%, ${100 * y * height / (width * .73)}%, 0) translate(-50%, -50%)`;
+      halo.style.setProperty('--position', `translate3d(${100 * x}cqw, ${100 * y * height / width}cqw, 0)`);
     }
-    beam.style.transform = `translateX(${100 * (beamX - .5) / 1.92}%)`;
-    reflection.style.setProperty('--beam', 50 + 100 * (beamX - .5) / (1 + slope) + '%');
+    beam.style.transform = `translateX(${100 * (beamX - .5)}cqw)`;
+    reflection.style.setProperty('--beam', (50 + 100 * (beamX - .5) / (1 + slope)).toFixed(2) + '%');
     reflection.style.setProperty('--intensity', intensity.toFixed(3));
     const distance = point ? Math.abs(x - point.x) + Math.abs(y - point.y) : 0;
-    if (drift || distance + Math.abs(aim - beamX) + Math.abs(Number(!!point) - intensity) > .0005) schedule();
+    const unsettled = distance + Math.abs(aim - beamX) + (point ? 1 - intensity : intensity);
+    if (drift || unsettled > .0005) schedule();
     else last = 0;
   }
 

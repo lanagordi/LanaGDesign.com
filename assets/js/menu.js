@@ -142,7 +142,7 @@ addEventListener('keydown', (e) => {
 });
 
 // links on this page (anchors) close the menu first, then scroll
-links.forEach((a) => a.addEventListener('click', (e) => {
+menu.querySelectorAll('a[href*="#"]:not([data-top])').forEach((a) => a.addEventListener('click', (e) => {
   const url = new URL(a.href, location.href);
   const target = url.pathname === location.pathname && url.hash
     ? document.getElementById(url.hash.slice(1))
