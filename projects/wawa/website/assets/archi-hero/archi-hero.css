@@ -1,0 +1,20 @@
+/*
+ * Archi Hero — stage styles
+ * Generated from index.html on 2026-11-26 by tools/build-embed.mjs. Do not edit by hand:
+ * change index.html and run `node tools/build-embed.mjs` again.
+ */
+/* STAGE */
+.ah-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #fff; overflow: hidden; }
+.ah-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ah-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ah-tags { position: absolute; inset: 0; pointer-events: none; }
+.ah-tag {
+  position: absolute; left: 0; top: 0; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .3em .85em .34em; border-radius: 999px; background: #fff;
+  border: 1px solid currentColor; white-space: nowrap; opacity: 0;
+  font: 600 var(--ah-tag-size, 19px) / 1 Assistant, "Segoe UI", Arial, sans-serif;
+  will-change: transform, opacity;
+}
+.ah-tag b { font-weight: 600; color: #22313a; }
+.ah-tag i { width: .42em; height: .42em; border-radius: 50%; background: currentColor; display: inline-block; flex: none; }

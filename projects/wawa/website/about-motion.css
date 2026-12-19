@@ -1,0 +1,35 @@
+/* About-only motion layout. Shared header/footer and typography stay untouched. */
+.story-hero{background:var(--white);z-index:0}
+.story-origin{z-index:2;padding-top:120px;box-shadow:0 -20px 48px -36px #06172245}
+.story-approach{background:var(--white);z-index:2}
+.story-origin-grid{align-items:start}
+.story-service-image img{height:calc(100% + 88px);top:-44px;object-position:center 58%}
+.story-change-image{inset:-48px 0 auto;height:calc(100% + 96px)}
+.story-directions .story-direction{position:relative}
+.story-direction::before{content:'';position:absolute;top:-1px;right:0;width:100%;height:1px;background:linear-gradient(90deg,#0b75bc,#00c06e);transform:scaleX(0);transform-origin:right;transition:transform 400ms ease}
+@media(hover:hover) and (pointer:fine){
+ .story-direction:hover::before{transform:scaleX(1)}
+ .story-direction>div{transition:transform 400ms ease}
+ .story-direction:hover>div{transform:translateX(-6px)}
+}
+@media(min-width:1000px) and (min-height:700px){
+ .story-scroll-enabled .story-origin{--stack-top:calc(var(--header) + 32px);--stack-step:104px;--stack-height:428px;min-height:0;padding-bottom:var(--section-space,96px)}
+ .story-scroll-enabled .story-origin-grid>.story-copy{position:sticky;top:var(--stack-top);min-height:var(--stack-height)}
+ .story-scroll-enabled .story-milestones{gap:0}
+ .story-scroll-enabled .story-milestones::after{content:'';display:block;flex:0 0 32px}
+ /* Each incoming milestone covers the preceding description, leaving its year.
+    The three boxes share a bottom edge so the complete stack releases together. */
+ .story-scroll-enabled .story-milestones li{--milestone-index:0;position:sticky;top:calc(var(--stack-top) + var(--milestone-index)*var(--stack-step));height:calc(var(--stack-height) - var(--milestone-index)*var(--stack-step));min-height:0;flex-shrink:0;padding-block:24px 32px;background:var(--cloud);z-index:calc(1 + var(--milestone-index))}
+ .story-scroll-enabled .story-milestones li:nth-child(2){--milestone-index:1}
+ .story-scroll-enabled .story-milestones li:nth-child(3){--milestone-index:2}
+ .story-scroll-enabled .story-milestones li:last-child{padding-bottom:8px}
+}
+@media(min-width:1000px) and (max-width:1199px) and (min-height:700px){
+ .story-scroll-enabled .story-origin{--stack-height:512px}
+}
+@media(max-width:760px){
+ .story-service-image img{height:calc(100% + 48px);top:-24px;object-position:55% center}
+ .story-change-image{top:-24px;height:calc(100% + 48px)}
+}
+.reduced-motion .story-direction:hover>div{transform:none}
+@media(prefers-reduced-motion:reduce){.story-direction:hover>div{transform:none}}

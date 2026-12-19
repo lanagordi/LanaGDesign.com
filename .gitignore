@@ -30,11 +30,13 @@
 !/home/projects/forbes/
 !/home/projects/nerosta/
 !/home/projects/relementi/
+!/home/projects/wawa/
 
 !/projects/
 /projects/*
 !/projects/empress-diamonds/
 !/projects/maya-prime-group/
+!/projects/wawa/
 
 .env*
 .DS_Store

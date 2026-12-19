@@ -1,0 +1,17 @@
+.solutions-text .solutions-hero {
+  position: relative;
+  top: auto;
+  min-height: 0;
+  border-bottom: 1px solid var(--mist);
+}
+.solutions-text .solutions-hero-copy { padding-block: clamp(36px, 4vw, 72px); }
+.solutions-text .solutions-hero-copy .type-body { max-width: 60ch; }
+.solutions-text .solutions-directory { margin-top: 0; box-shadow: none; }
+.solutions-text .solution-layout {
+  grid-template-columns: minmax(0,4fr) minmax(0,7fr);
+  grid-template-areas: "intro services";
+}
+.solutions-text .solution-intro { position: sticky; top: calc(var(--header) + var(--field-height) + 26px); }
+@media (max-width: 760px), (max-height: 570px) {
+  .solutions-text .solution-intro { position: static; }
+}

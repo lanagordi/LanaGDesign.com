@@ -1,0 +1,58 @@
+/* Press — Figma 617:1750 and 617:1850; shared WAWA type and editorial cards. */
+.press-page{padding-top:var(--header);overflow:clip;background:var(--white)}
+.press-shell{position:relative;width:calc(100% - 2 * var(--page-gutter));max-width:var(--content-width);margin-inline:auto}
+.press-hero{position:relative;isolation:isolate;display:flex;align-items:center;height:540px;overflow:hidden;background:var(--white);z-index:0}
+.press-hero-image{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.press-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px}
+.press-hero-copy .type-eyebrow{margin:0;color:var(--accent-text);text-align:right}
+.press-hero-copy h1{margin:0;color:var(--brand-anchor)}
+.press-lead{max-width:828px;margin:0;color:var(--brand-anchor)}
+.press-publications{position:relative;z-index:2;margin-top:-28px;padding:100px 0 120px;border-radius:var(--radius-control) var(--radius-control) 0 0;background:var(--white);box-shadow:0 -20px 48px -36px #06172245}
+.press-videos{position:relative;z-index:2;padding:88px 0 104px;background:var(--cloud)}
+.press-section-heading{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:32px;text-align:right}
+.press-section-heading h2,.press-section-heading p{margin:0}
+.press-section-heading h2{color:var(--brand-anchor)}
+.press-section-heading p{color:var(--muted)}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:32px;align-items:start}
+.press-card{min-width:0}
+.press-card .article-card-image{position:relative}
+.press-publications .press-card-media{isolation:isolate}
+.press-publications .press-card-media::after{content:'';position:absolute;inset:0;z-index:1;background:var(--brand-anchor);opacity:.7;pointer-events:none}
+.press-card-logo{position:absolute;z-index:2;top:50%;left:50%;display:grid;place-items:center;width:206px;height:109px;max-width:calc(100% - 32px);overflow:hidden;border-radius:14px;background:var(--white);transform:translate(-50%,-50%);transition:transform .4s var(--ease);pointer-events:none}
+.press-card .press-card-logo img{display:block;width:100%;height:100%;object-fit:contain;transform:none;filter:none;transition:none}
+.press-card-logo-text{display:grid;place-items:center;width:100%;height:100%;padding:12px;color:var(--brand-anchor);font-family:var(--font-heading);font-size:clamp(26px,3vw,36px);line-height:1.1;text-align:center}
+.press-card .article-card-title{max-width:100%}
+.press-card .article-card-content{min-height:98px}
+.press-video-grid .article-card-bottom{min-height:68px}
+.press-play{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);transform:translate(-50%,-50%);transition:transform .35s var(--ease),background-color .3s ease,box-shadow .3s ease}
+.press-play img{display:block;width:28px;height:28px}
+@media(hover:hover) and (pointer:fine){
+  .press-publications .press-card:hover .press-card-logo{transform:translate(-50%,-50%) scale(1.035)}
+  .press-publications .article-card[href]:hover .press-card-logo img{transform:none;filter:none}
+  .press-video-card:hover .press-play{transform:translate(-50%,-50%) scale(1.08);background:var(--white);box-shadow:0 8px 28px #06172228}
+}
+.press-publications .press-card:focus-visible .press-card-logo{transform:translate(-50%,-50%) scale(1.035)}
+.press-video-card:focus-visible .press-play{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 8px 28px #06172228}
+@media(max-width:1000px){
+  .press-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .press-hero{height:430px}
+}
+@media(max-width:760px){
+  .press-hero{height:316px}
+  .press-hero-image{object-position:70% center}
+  .press-hero-copy{gap:18px}
+  .press-hero-copy .type-eyebrow{font-size:10px}
+  .press-lead{max-width:340px}
+  .press-publications{margin-top:-24px;padding:64px 0 80px}
+  .press-videos{padding:64px 0 80px}
+  .press-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .press-section-heading{margin-bottom:32px}
+  .press-card .article-card-content{min-height:98px}
+}
+@media(max-width:380px){
+  .press-hero-copy{gap:14px}
+  .press-lead{line-height:1.5}
+}
+.reduced-motion .press-play{transition:none}
+.reduced-motion .press-card-logo{transition:none}
+@media(prefers-reduced-motion:reduce){.press-play,.press-card-logo{transition:none}}

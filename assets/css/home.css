@@ -249,21 +249,21 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
 .project-archive[open] summary svg { transform: rotate(180deg); }
 
 /* The two screen openings are measured on the 1536 × 1024 device mockup. */
-.drobotics-preview {
+:is(.drobotics-preview, .wawa-preview) {
   position: absolute;
   inset: 5%;
   pointer-events: none;
   background: url("../../home/projects/drobotics/media/devices.webp") center / contain no-repeat;
 }
 
-.drobotics-preview::before,
-.drobotics-preview::after {
+:is(.drobotics-preview, .wawa-preview)::before,
+:is(.drobotics-preview, .wawa-preview)::after {
   content: "";
   position: absolute;
   background: center top / 100% auto no-repeat;
 }
 
-.drobotics-preview::before {
+:is(.drobotics-preview, .wawa-preview)::before {
   left: calc(164 / 1536 * 100%);
   top: calc(102 / 1024 * 100%);
   width: calc(1207 / 1536 * 100%);
@@ -272,7 +272,7 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
   mask: url("../img/works/drobotics-frame.svg") center / 100% 100% no-repeat;
 }
 
-.drobotics-preview::after {
+:is(.drobotics-preview, .wawa-preview)::after {
   left: calc(1234 / 1536 * 100%);
   top: calc(454 / 1024 * 100%);
   width: calc(243 / 1536 * 100%);
@@ -280,6 +280,9 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
   border-radius: 0 0 15% 15% / 0 0 7.5% 7.5%;
   background-image: url("../../home/projects/drobotics/media/site/home-sm.webp");
 }
+
+.wawa-preview::before { background-image: url("../../projects/wawa/media/simulation.webp"); background-size: cover; }
+.wawa-preview::after { background-image: url("../../projects/wawa/media/site-full-mobile.webp"); }
 
 .gallery__grid h3 {
   display: flex;
@@ -302,11 +305,11 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
   .project-archive[open] > :is(ul, ol) { animation: reveal-archive var(--dur-base) var(--ease-out); }
   .gallery__filters button { transition: color var(--dur-fast); }
   .gallery__filters button::after { transition: transform var(--dur-base) var(--ease-out); }
-  .project-art :is(img, .drobotics-preview), .wr-face--front :is(img, .drobotics-preview) {
+  .project-art :is(img, .drobotics-preview, .wawa-preview), .wr-face--front :is(img, .drobotics-preview, .wawa-preview) {
     transition: transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  a:is(:hover, :focus-visible) .project-art :is(img, .drobotics-preview),
-  .wr-plate.is-front:is(:hover, :focus-visible) .wr-face--front :is(img, .drobotics-preview) { transform: scale(1.065); }
+  a:is(:hover, :focus-visible) .project-art :is(img, .drobotics-preview, .wawa-preview),
+  .wr-plate.is-front:is(:hover, :focus-visible) .wr-face--front :is(img, .drobotics-preview, .wawa-preview) { transform: scale(1.065); }
 }
 
 @keyframes reveal-archive {

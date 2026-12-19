@@ -1,0 +1,2 @@
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-font-weight:initial}}}@layer theme{:root,:host{--wm-spacing:.25rem;--wm-font-weight-normal:400}}@layer utilities{.wm\:grid{display:grid}.wm\:gap-1{gap:var(--wm-spacing)}.wm\:font-normal{--tw-font-weight:var(--wm-font-weight-normal);font-weight:var(--wm-font-weight-normal)}}@property --tw-font-weight{syntax:"*";inherits:false}

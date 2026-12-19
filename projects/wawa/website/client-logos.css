@@ -1,0 +1,72 @@
+.client-logos {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 28px 0 60px;
+  background: #fff;
+  direction: ltr;
+}
+
+.client-logos-window {
+  width: 100%;
+  overflow: hidden;
+}
+
+.client-logos--two-rows {
+  display: grid;
+  gap: 28px;
+}
+
+.client-logos-track,
+.client-logos-set {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.client-logos-track {
+  animation: client-logos-slide var(--client-logos-duration, 114.3s) linear infinite;
+  will-change: transform;
+}
+
+.client-logos-track--right {
+  animation-direction: reverse;
+}
+
+.client-logos-set {
+  flex: none;
+  gap: 56px;
+  padding-right: 56px;
+}
+
+.client-logos-set img {
+  display: block;
+  flex: 0 0 118.8px;
+  width: 118.8px;
+  height: 70.4px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .68;
+}
+
+@keyframes client-logos-slide {
+  to { transform: translateX(-50%); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .client-logos-window:hover .client-logos-track { animation-play-state: paused; }
+  .client-logos-set img:hover {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:not(.reduced-motion) .client-logos-set img {
+    transition: filter 180ms ease, opacity 180ms ease;
+  }
+}
+
+body.reduced-motion .client-logos-window { overflow-x: auto; }
+body.reduced-motion .client-logos-track { animation: none; transform: none; }
+body.reduced-motion .client-logos-set + .client-logos-set { display: none; }

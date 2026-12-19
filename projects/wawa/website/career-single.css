@@ -1,0 +1,52 @@
+/* Career detail: the existing WAWA reading layout and shared design tokens. */
+.career-single{padding-top:var(--header);overflow:clip;background:var(--white)}
+.career-single-shell{position:relative;width:calc(100% - 2 * var(--page-gutter));max-width:var(--content-width);margin-inline:auto}
+.career-single-hero{position:relative;isolation:isolate;z-index:0;display:flex;align-items:center;min-height:540px;padding-block:var(--section-space);overflow:hidden;background:var(--white)}
+.career-single-hero-image{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.career-single-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);text-align:right}
+.career-single-hero-copy h1{width:100%;max-width:1000px;text-wrap:balance}
+.career-single-deck{max-width:650px;text-wrap:pretty}
+.career-single-back{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--muted);transition:color 250ms ease}
+.career-single-back svg{width:20px;height:20px;flex-shrink:0;transition:transform 250ms var(--ease)}
+.career-single-body{position:relative;z-index:2;margin-top:calc(-1 * var(--space-3));padding:var(--section-space) var(--page-gutter);border-radius:var(--radius-control) var(--radius-control) 0 0;background:var(--white);box-shadow:0 -20px 48px -36px #06172245}
+.career-single-reading{width:min(100%,800px);margin-inline:auto;display:flex;flex-direction:column;gap:var(--space-5);text-align:right}
+.career-single-intro,.career-single-chapter,.career-single-apply{display:flex;flex-direction:column;gap:var(--space-3)}
+.career-single-intro h2,.career-single-chapter h2,.career-single-apply h2{color:var(--brand-anchor);text-wrap:balance}
+.career-single-location{color:var(--muted)}
+.career-single-list{display:flex;flex-direction:column;gap:var(--space-2);margin:0;padding-inline-start:var(--space-3)}
+.career-single-list li{padding-inline-start:var(--space-1)}
+.career-single-list li::marker{color:var(--accent-text)}
+.career-single-apply{padding-top:var(--space-5);border-top:1px solid var(--border)}
+.career-single-apply>p{color:var(--muted)}
+.career-single-apply-button{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-4);align-self:flex-start;min-width:240px;min-height:52px;padding:12px var(--space-3);border:1px solid var(--brand-anchor);border-radius:var(--radius-control);color:var(--brand-anchor);transition:background-color 250ms ease,border-color 250ms ease,color 250ms ease}
+.career-single-apply-button svg,.career-single-source svg{width:18px;height:18px;flex-shrink:0;transition:transform 250ms var(--ease)}
+.career-single-end{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:var(--space-3);row-gap:var(--space-2);padding-top:var(--space-3);border-top:1px solid var(--border)}
+.career-single-source{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--brand-blue);transition:color 250ms ease}
+.career-single :is(a):focus-visible{outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+ .career-single-back:hover,.career-single-source:hover{color:var(--accent-text)}
+ .career-single-back:hover svg{transform:translateX(4px)}
+ .career-single-source:hover svg,.career-single-apply-button:hover svg{transform:translate(-3px,-3px)}
+ .career-single-apply-button:hover{background:var(--mist);border-color:var(--accent-text);color:var(--accent-text)}
+}
+@media(max-width:1000px){
+ .career-single-hero-copy h1{max-width:900px}
+}
+@media(max-width:760px){
+ .career-single-hero{min-height:440px;padding-block:var(--space-4) var(--space-5);align-items:flex-start}
+ .career-single-hero-image{object-position:65% center;opacity:.45}
+ .career-single-hero-copy{gap:var(--space-3)}
+ .career-single-body{padding-block:var(--section-space)}
+ .career-single-reading{gap:var(--space-5)}
+ .career-single-intro,.career-single-chapter,.career-single-apply{gap:var(--space-3)}
+ .career-single-end{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .career-single-apply-button{width:100%;min-width:0}
+}
+.reduced-motion .career-single *, .reduced-motion .career-single *::after{transition:none}
+.reduced-motion .career-single-hero-image{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ .career-single *, .career-single *::after{transition:none}
+ .career-single-hero-image{transform:none!important}
+}

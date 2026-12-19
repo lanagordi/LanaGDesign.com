@@ -1,0 +1,6 @@
+/* The archive surface covers the held hero, following the Our Story transition. */
+.projects-page .archive-hero{z-index:0}
+.projects-page .archive-section{position:relative;z-index:2;background:var(--white)}
+@media(max-width:999px){
+ .projects-page.archive-scroll-enabled .archive-hero{position:sticky;top:var(--header)}
+}

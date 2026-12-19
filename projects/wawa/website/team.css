@@ -1,0 +1,63 @@
+/* Our Team — Figma 525:8723. Shared tokens and heading scales are inherited. */
+.team-page{padding-top:var(--header);overflow:clip}
+.team-container{width:calc(100% - 2 * var(--page-gutter));max-width:var(--content-width);margin-inline:auto;position:relative}
+.team-hero{position:relative;isolation:isolate;z-index:0;overflow:hidden;background:var(--white);min-height:501px;display:flex;align-items:center;padding-block:var(--section-space)}
+.team-hero-image{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:-1}
+.team-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+.team-hero-copy>.type-eyebrow{color:var(--accent-text);text-align:right}
+.team-hero-copy h1{width:100%}
+.team-hero-copy h1 bdi{color:var(--accent-text)}
+.team-lead{max-width:828px}
+.team-cover{position:relative;z-index:2;margin:0;overflow:hidden;background:var(--white);box-shadow:0 -20px 48px -36px #06172245}
+.team-cover-reveal{width:100%;aspect-ratio:1440/500}
+.team-cover-image{width:100%;height:100%;object-fit:cover}
+.team-people{position:relative;z-index:2;background:var(--white);padding-block:var(--section-space)}
+.team-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);margin-bottom:var(--space-4)}
+.team-heading>.type-eyebrow{color:var(--accent-text)}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px var(--space-3)}
+.team-member{min-width:0}
+.team-member-content{height:100%;display:flex;flex-direction:column;gap:var(--space-2)}
+.team-portrait{position:relative;overflow:hidden;aspect-ratio:294/368;background:var(--cloud)}
+.team-portrait img{width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease)}
+.team-details{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-height:118px}
+.team-details h3{transition:color 350ms ease}
+.team-role{color:var(--muted);margin-top:4px;flex:1}
+.team-email{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--space-2);color:var(--brand-blue);position:relative;transition:color 350ms ease;overflow-wrap:anywhere}
+.team-email::after{content:'';position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 400ms var(--ease)}
+.team-email:focus-visible{outline-offset:4px;border-radius:var(--radius-control)}
+.team-email:focus-visible::after{transform:scaleX(1)}
+.team-member:focus-within h3{color:var(--accent-text)}
+@media(hover:hover) and (pointer:fine){
+ .team-member:hover .team-portrait img{transform:scale(1.035)}
+ .team-member:hover h3,.team-email:hover{color:var(--accent-text)}
+ .team-email:hover::after{transform:scaleX(1)}
+}
+@media(max-width:1100px){
+ .team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .team-hero-copy{gap:30px}
+ .team-lead{max-width:75%}
+}
+@media(max-width:760px){
+ .team-hero{min-height:600px;align-items:flex-start;padding-top:48px;padding-bottom:180px}
+ .team-hero-image{object-position:22% center;opacity:.7}
+ .team-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#fff 6%,#fffffff2 44%,#ffffff00 86%)}
+ .team-hero-copy{gap:var(--space-3)}
+ .team-lead{max-width:100%}
+ .team-cover-reveal{aspect-ratio:1440/500}
+ .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--space-2)}
+ .team-heading{align-items:flex-end;gap:var(--space-2);margin-bottom:32px}
+ .team-role{font-size:var(--type-caption)}
+ .team-details{min-height:140px}
+}
+@media(max-width:480px){
+ .team-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+ .team-details{min-height:0}
+ .team-heading{flex-direction:column;align-items:flex-start}
+ .team-heading>.type-eyebrow{order:-1}
+}
+.reduced-motion .team-portrait img,.reduced-motion .team-email,.reduced-motion .team-email::after,.reduced-motion .team-details h3{transition:none}
+.reduced-motion .team-member:hover .team-portrait img{transform:none}
+@media(prefers-reduced-motion:reduce){
+ .team-portrait img,.team-email,.team-email::after,.team-details h3{transition:none}
+ .team-member:hover .team-portrait img{transform:none}
+}

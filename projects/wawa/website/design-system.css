@@ -1,0 +1,170 @@
+/* WAWA shared foundations. Load after component styles on every page. */
+@font-face {
+  font-family: TelAviv;
+  src: url('./assets/fonts/tel-aviv-light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TelAviv;
+  src: url('./assets/fonts/tel-aviv-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TelAviv;
+  src: url('./assets/fonts/tel-aviv-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Heebo;
+  src: url('./assets/fonts/heebo-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading: TelAviv, sans-serif;
+  --font-body: Heebo, sans-serif;
+  --brand-anchor: #061722;
+  --brand-blue: #0b75bc;
+  --accent-text: #00778c;
+  --text: var(--brand-anchor);
+  --muted: #536978;
+  --mist: #e4edf2;
+  --white: #fff;
+  --cloud: #f6f9fb;
+  --border: #c1d3df;
+  --footer-accent: #3796a7;
+  --gutter: clamp(22px, 4.5vw, 86px);
+  --header: 96px;
+  --page-gutter: clamp(22px, 6.6667vw, 96px);
+  --content-width: 1248px;
+  --section-space: clamp(64px, 6.6667vw, 96px);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --radius-control: 8px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --type-h1: clamp(40px, 6.1111vw, 108px);
+  --type-h2: clamp(36px, 4.0278vw, 72px);
+  --type-h3: clamp(24px, 1.95vw, 28px);
+  --type-body: 18px;
+  --type-caption: 14px;
+  --type-eyebrow: 12px;
+  --type-section-label: 16px;
+  --type-title-compact: clamp(36px, 3.4vw, 50px);
+  --type-label: 18px;
+  --line-h1: 1.0455;
+  --line-h2: 1.12;
+  --line-h3: 1.43;
+  --line-body: 1.65;
+  --line-caption: 1.5;
+  --tracking-heading: -.035em;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  font-weight: 400;
+}
+
+h1, .type-h1, .hero-copy h1 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h1);
+  font-weight: 400;
+  line-height: var(--line-h1);
+  letter-spacing: var(--tracking-heading);
+}
+h2, .type-h2, .expertise-heading h2, .projects-heading h2,
+.process-intro h2, .awards-heading h2 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: var(--line-h2);
+  letter-spacing: var(--tracking-heading);
+}
+h3, .type-h3, .project-meta h3, .process-copy h3, .awards-caption h3 {
+  font-family: var(--font-heading);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: var(--line-h3);
+  letter-spacing: -.015em;
+}
+.type-body, .about-copy, .about-copy p, .hero-subtitle,
+.process-intro-copy, .process-copy p, .footer-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: var(--line-body);
+  letter-spacing: normal;
+}
+.hero-subtitle strong { font-weight: 400; }
+.type-caption, figcaption, .project-meta p, .awards-caption-subtitle,
+.about-facts > div > span, .footer-column > a, .beam-footer .footer-column p {
+  font-family: var(--font-body);
+  font-size: var(--type-caption);
+  font-weight: 400;
+  line-height: var(--line-caption);
+  letter-spacing: normal;
+}
+.type-eyebrow, .process-eyebrow, .awards-heading p, .beam-footer .footer-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .08em;
+}
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--type-section-label);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--accent-text);
+}
+
+/* Compact titles and navigation labels remain distinct from content headings. */
+.type-title-compact, .footer-intro h2 {
+  font-family: var(--font-heading);
+  font-size: var(--type-title-compact);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+.type-label, .footer-column h3 {
+  font-family: var(--font-heading);
+  font-size: var(--type-label);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+/* The existing two-column homepage hero has a deliberately constrained measure. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .hero-copy { --type-h1: 5.65vw; }
+}
+@media (max-width: 700px) {
+  :root {
+    --header: 78px;
+    --gutter: 22px;
+    --page-gutter: 22px;
+    --section-space: 64px;
+    --type-h1: clamp(40px, 10vw, 62px);
+    --type-h2: clamp(36px, 10vw, 46px);
+    --type-title-compact: 40px;
+  }
+  .projects-heading { flex-wrap: wrap; }
+  .projects-heading .text-link { margin-inline-start: auto; }
+}
+@media (max-width: 380px) {
+  :root { --type-h1: clamp(32px, 9.4vw, 36px); }
+}

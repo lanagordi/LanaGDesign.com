@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>WAWA | Design Intelligence · בינה הנדסית</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @media (max-width: 767px) {
+      .expertise { padding-top: 46px; }
+      .expertise-copy { isolation: isolate; }
+      .expertise-copy::before {
+        content: ""; position: absolute; inset: -24px -25px -12px; z-index: -1;
+        background: linear-gradient(transparent, var(--paper) 16% 89%, transparent);
+      }
+      .expertise .discipline-panel { padding-top: 12px; min-height: 80px; }
+      .expertise .service-labels { font-size: 12px; }
+      .model-disclaimer { width: fit-content; margin-inline: auto; background: #f7f9f4ed; border-radius: 2rem; padding: .2rem .6rem; }
+      .section-footer { background: var(--paper); box-shadow: 0 0 0 24px var(--paper); }
+      .expertise .discipline-list { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
+    }
+  </style>
+  <link rel="icon" href="wawa-logo.png">
+  <script defer src="experience.js"></script>
+  <script type="module">
+    import { scrollSection } from '../scroll-section.js';
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      scrollSection(target, matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(document.querySelector('.motion-paused')));
+      history.replaceState(null, '', link.hash);
+    });
+  </script>
+</head>
+<body><div id="root"></div></body>
+</html>

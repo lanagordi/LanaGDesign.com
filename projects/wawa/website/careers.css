@@ -1,0 +1,63 @@
+/* Careers — Figma 532:9020, composed with the shared WAWA design tokens. */
+.careers-page{padding-top:var(--header);overflow:clip}
+.careers-container{width:calc(100% - 2 * var(--page-gutter));max-width:var(--content-width);margin-inline:auto;position:relative}
+.careers-hero{position:relative;isolation:isolate;z-index:0;overflow:hidden;background:var(--white);min-height:429px;display:flex;align-items:center;padding-block:var(--section-space)}
+.careers-hero-image{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:-1}
+.careers-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+.careers-page .type-eyebrow{color:var(--accent-text);text-align:right}
+.careers-hero-copy h1{width:100%}
+.careers-page h1 bdi,.careers-page h2 bdi{color:var(--accent-text)}
+.careers-lead{max-width:744px}
+.careers-content{position:relative;z-index:2;background:var(--cloud);padding-block:120px calc(var(--section-space) - var(--space-2));box-shadow:0 -20px 48px -36px #06172245}
+.careers-grid{display:grid;grid-template-columns:minmax(0,744fr) minmax(0,462fr);gap:32px;align-items:start}
+.careers-opportunities{display:flex;flex-direction:column;gap:32px;min-width:0}
+.careers-roles{list-style:none;padding:0;margin:0;border-top:1px solid var(--border)}
+.careers-role{border-bottom:1px solid var(--border)}
+.careers-role-link{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding-block:22px;min-height:108px;border-radius:var(--radius-control);transition:background-color 250ms ease}
+.careers-role-copy{min-width:0;flex:1}
+.careers-role-copy h3{transition:color 250ms ease}
+.careers-role-copy p{margin-top:4px;color:var(--muted)}
+.careers-role-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:0 0 152px;min-height:44px;padding:12px var(--space-3);font-size:var(--type-caption);white-space:nowrap}
+.careers-role-action img,.careers-apply-button img{flex-shrink:0;transition:transform 250ms var(--ease)}
+.careers-apply{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4)}
+.careers-apply-button{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 240px;min-height:52px;padding:12px var(--space-3);border:1px solid var(--brand-anchor);border-radius:var(--radius-control);font-size:var(--type-caption);transition:background-color 250ms ease,border-color 250ms ease,color 250ms ease}
+.careers-visual{margin:0;overflow:hidden;min-width:0;background:var(--white)}
+.careers-visual-reveal{position:relative;aspect-ratio:462/500;overflow:hidden}
+.careers-visual img{position:absolute;top:.02%;left:-1.75%;width:101.75%;height:99.98%;max-width:none;object-fit:cover;transition:transform 700ms var(--ease)}
+.careers-role-link:focus-visible{outline-offset:5px}
+.careers-role-link:focus-visible h3{color:var(--accent-text)}
+.careers-apply-button:focus-visible{outline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+ .careers-role-link:hover{background-color:var(--mist)}
+ .careers-role-link:hover h3{color:var(--accent-text)}
+ .careers-role-link:hover .careers-role-action img,.careers-apply-button:hover img{transform:translate(-3px,-3px)}
+ .careers-apply-button:hover{background-color:var(--mist);border-color:var(--accent-text);color:var(--accent-text)}
+ .careers-visual:hover img{transform:scale(1.035)}
+}
+@media(max-width:1100px){
+ .careers-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--space-3)}
+ .careers-role-action{flex-basis:auto;padding-inline:12px}
+ .careers-apply{gap:var(--space-3);align-items:flex-start;flex-direction:column}
+ .careers-apply-button{flex-basis:auto;width:240px}
+}
+@media(max-width:760px){
+ .careers-hero{min-height:500px;align-items:flex-start;padding-top:48px;padding-bottom:120px}
+ .careers-hero-image{object-position:25% center;opacity:.55}
+ .careers-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#fff 4%,#fffffff2 42%,#ffffff00 100%)}
+ .careers-hero-copy{gap:var(--space-3)}
+ .careers-content{padding-block:120px var(--section-space)}
+ .careers-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+ .careers-visual{max-width:462px;width:100%;justify-self:center}
+ .careers-role-link{gap:var(--space-2)}
+}
+@media(max-width:480px){
+ .careers-role-link{align-items:flex-start;flex-direction:column;gap:var(--space-1)}
+ .careers-role-action{padding-inline:0;min-height:44px}
+ .careers-apply-button{width:100%}
+}
+.reduced-motion .careers-page *, .reduced-motion .careers-page *::after{transition:none}
+.reduced-motion .careers-page img{transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ .careers-page *, .careers-page *::after{transition:none}
+ .careers-page img{transform:none!important}
+}

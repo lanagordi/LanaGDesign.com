@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061722">
+  <meta name="description" content="הסיפור של WAWA — מחברים מומחיות הנדסית, סימולציות, נתונים וטכנולוגיה להחלטות תכנוניות טובות יותר.">
+  <title>אודות WAWA — הסיפור שלנו</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/symbol.svg">
+  <link rel="preload" href="../assets/fonts/tel-aviv-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/heebo-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/about/story-hero-background.png" as="image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../footer.css">
+  <link rel="stylesheet" href="../navigation.css">
+  <link rel="stylesheet" href="../about.css">
+  <link rel="stylesheet" href="../about-cards.css">
+  <link rel="stylesheet" href="../about-motion.css">
+  <link rel="stylesheet" href="../design-system.css">
+  <link rel="stylesheet" href="../menu-utilities.css">
+</head>
+<body class="inner-page about-page" id="top">
+  <a class="skip-link" href="#main-content">דילוג לתוכן</a>
+  <header class="site-header">
+    <a class="nav-cta" href="../contact-us/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg><span class="nav-cta-full">בואו נחשוב קדימה</span><span class="nav-cta-short">בואו נדבר</span></a>
+    <a class="nav-brand" href="../" aria-label="WAWA — לעמוד הבית"><img src="../assets/logo.png" alt="WAWA" width="218" height="80"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog" aria-label="פתיחת תפריט"><span></span><span></span><span></span></button>
+  </header>
+  <dialog id="site-menu" class="site-menu" aria-label="תפריט ניווט">
+    <div class="menu-panel">
+      <div class="menu-top">
+        <button class="menu-close" type="button" aria-label="סגירת תפריט" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        <a class="menu-brand" href="../" aria-label="WAWA — לעמוד הבית"><img src="../assets/symbol.svg" alt="" width="67" height="62"><img src="../assets/wordmark.svg" alt="WAWA" width="119" height="20"></a>
+      </div>
+      <nav class="menu-links wm:font-normal" aria-label="ניווט ראשי">
+        <ul class="menu-list">
+          <li class="menu-item" style="--order:0"><a class="menu-link" href="../" data-page-link="home"><span>ראשי</span></a><svg class="menu-hover-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg></li>
+          <li class="menu-item menu-item-has-children" style="--order:1">
+            <a class="menu-link menu-parent" href="../about-us-our-story/" aria-expanded="false" aria-controls="menu-about"><span>אודות</span></a><button class="menu-subtoggle" type="button" aria-label="הצגת עמודי אודות" aria-expanded="false" aria-controls="menu-about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><svg class="menu-hover-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg>
+            <ul class="menu-sublist wm:grid wm:gap-1" id="menu-about" hidden>
+              <li><a class="menu-sublink" href="../about-us-our-story/" data-page-link="about" aria-current="page"><span>הסיפור שלנו</span></a></li>
+              <li><a class="menu-sublink" href="../about-us-our-team/" data-page-link="team"><span>הצוות</span></a></li>
+              <li><a class="menu-sublink" href="../about-us-careers/" data-page-link="careers"><span>קריירה</span></a></li>
+            </ul>
+          </li>
+          <li class="menu-item menu-item-has-children" style="--order:2">
+            <a class="menu-link menu-parent" href="../solutions/" data-page-link="solutions" aria-expanded="false" aria-controls="menu-solutions"><span>תחומי התמחות</span></a><button class="menu-subtoggle" type="button" aria-label="הצגת רשימת תחומי ההתמחות" aria-expanded="false" aria-controls="menu-solutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><svg class="menu-hover-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg>
+            <ul class="menu-sublist wm:grid wm:gap-1" id="menu-solutions" hidden>
+              <li><a class="menu-sublink" href="../solutions/#sustainability"><span>בנייה ותכנון בר־קיימא</span></a></li>
+              <li><a class="menu-sublink" href="../solutions/#microclimate"><span>מיקרו־אקלים וסימולציות</span></a></li>
+              <li><a class="menu-sublink" href="../solutions/#energy"><span>אנרגיה וביצועי המבנה</span></a></li>
+              <li><a class="menu-sublink" href="../solutions/#environment"><span>איכות הסביבה ואקוסטיקה</span></a></li>
+              <li><a class="menu-sublink" href="../solutions/#computational-design"><span>תכנון חישובי</span></a></li>
+            </ul>
+          </li>
+          <li class="menu-item menu-item-has-children" style="--order:3">
+            <a class="menu-link menu-parent" href="../projects/" data-page-link="projects" aria-expanded="false" aria-controls="menu-projects"><span>פרויקטים</span></a><button class="menu-subtoggle" type="button" aria-label="הצגת קטגוריות פרויקטים" aria-expanded="false" aria-controls="menu-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><svg class="menu-hover-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg>
+            <ul class="menu-sublist wm:grid wm:gap-1" id="menu-projects" hidden>
+              <li><a class="menu-sublink" href="../projects/?category=LEED"><span>פרויקטי LEED</span></a></li>
+              <li><a class="menu-sublink" href="../projects/?category=בנייה+ירוקה+–+ת%22י+5281"><span>בנייה ירוקה – ת&quot;י 5281</span></a></li>
+              <li><a class="menu-sublink" href="../projects/?category=מגורים"><span>מגורים</span></a></li>
+              <li><a class="menu-sublink" href="../projects/?category=משרדים+ומסחר"><span>משרדים ומסחר</span></a></li>
+              <li><a class="menu-sublink" href="../projects/?category=מבני+ציבור+ותשתיות"><span>מבני ציבור ותשתיות</span></a></li>
+            </ul>
+          </li>
+          <li class="menu-item menu-item-has-children" style="--order:4">
+            <a class="menu-link menu-parent" href="../articles/" aria-expanded="false" aria-controls="menu-knowledge"><span>ידע ותובנות</span></a><button class="menu-subtoggle" type="button" aria-label="הצגת עמודי ידע ותובנות" aria-expanded="false" aria-controls="menu-knowledge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><svg class="menu-hover-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg>
+            <ul class="menu-sublist wm:grid wm:gap-1" id="menu-knowledge" hidden>
+              <li><a class="menu-sublink" href="../articles/" data-page-link="articles"><span>מאמרים</span></a></li>
+              <li><a class="menu-sublink" href="../press/" data-page-link="press"><span>תקשורת</span></a></li>
+            </ul>
+          </li>
+          <li class="menu-item" style="--order:5"><a class="menu-link" href="../contact-us/" data-page-link="contact"><span>יצירת קשר</span></a><svg class="menu-hover-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6H6v12M6 6l12 12"/></svg></li>
+        </ul>
+      </nav>
+      <div class="menu-details">
+        <div class="menu-socials"><span>עקבו אחרינו</span><div>
+          <a href="#reference" data-reference="https://www.instagram.com/gb.wawa?obrf=MXJjMWQxam83cXE0Yg%3D%3D&amp;utm_source=qr" aria-label="WAWA באינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+<a href="#reference" data-reference="https://www.facebook.com/share/1C8jUYN7HM/?mibextid=wwXIfr" aria-label="WAWA בפייסבוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A23 23 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8"/></svg></a>
+<a href="#reference" data-reference="https://www.tiktok.com/@wawagreenbuilding?_r=1&amp;_t=ZS-9BTuzo0Ow7w" aria-label="WAWA בטיקטוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v6.5a6.5 6.5 0 1 1-5.5-6.424v4.11a2.5 2.5 0 1 0 1.5 2.314V2h4a6 6 0 0 0 5 5.917Z"/></svg></a>
+<a href="#reference" data-reference="https://www.linkedin.com/company/wawa---green-building-consulting-&amp;-design/" aria-label="WAWA בלינקדאין"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7.5" cy="6.8" r=".6"/></svg></a>
+        </div></div>
+      </div>
+      <div class="menu-legal"><span dir="ltr">© WAWA 2026</span></div>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="story-page">
+    <section class="story-hero" aria-labelledby="story-title" data-figma-node="519:8533">
+      <img class="story-hero-image" src="../assets/about/story-hero-background.png" alt="" width="2048" height="768" fetchpriority="high" aria-hidden="true">
+      <div class="story-container story-hero-copy">
+        <p class="type-eyebrow">מי אנחנו</p>
+        <h1 id="story-title" class="type-h1">בינה הנדסית.<br><span>החלטות טובות יותר.</span></h1>
+        <p class="type-body story-lead"><bdi>WAWA</bdi> היא חברת ייעוץ לבנייה ירוקה ולתכנון בר־קיימא. אנחנו עובדים עם אדריכלים, יזמים ורשויות כדי לתכנן מבנים חסכוניים באנרגיה ומרחבים שנעים לשהות בהם.</p>
+      </div>
+    </section>
+
+    <section class="story-section story-origin" id="story" aria-labelledby="origin-title" data-figma-node="519:8537">
+      <div class="story-container">
+        <p class="section-label">הניסיון וההישגים שלנו</p>
+        <div class="story-origin-grid">
+          <div class="story-copy">
+            <h2 id="origin-title" class="type-h2">מאז 2008,<br>בארבע יבשות.</h2>
+            <p class="type-body"><bdi>WAWA</bdi> הוקמה מתוך ההבנה שמבנים טובים יותר נוצרים משילוב של ידע מקצועי, חשיבה מערכתית וניתוח מבוסס נתונים. מהיום הראשון ביקשנו להבין את ההשלכות של החלטות תכנוניות, ולשפר אותן כבר בשלבים המוקדמים.</p>
+            <p class="type-body story-muted">כיום אנחנו מלווים יזמים, אדריכלים, חברות בנייה ורשויות. ידע הנדסי רב־תחומי וניסיון מצטבר מאפשרים לנו לצמצם אי־ודאות, לייעל תהליכים ולשפר ביצועים לאורך כל מחזור חיי הפרויקט.</p>
+          </div>
+          <ol class="story-milestones" aria-label="אבני הדרך שלנו">
+            <li><p class="story-year" dir="ltr">2008</p><h3 class="type-h3">נקודת ההתחלה</h3><p class="type-body">מאז 2008 אנחנו מלווים תכנון ובנייה של פרויקטים בישראל.</p></li>
+            <li><p class="story-year" dir="ltr">2018</p><h3 class="type-h3">הכרה בהשפעה</h3><p class="type-body"><bdi>Malcolm Lewis Impact Award</bdi> — פרס ההשפעה מטעם <bdi>USGBC</bdi>.</p></li>
+            <li><p class="story-year story-today">היום</p><h3 class="type-h3"><bdi>15,000,000</bdi> מ״ר</h3><p class="type-body">שטח הפרויקטים שליווינו בתכנון בארץ ובעולם.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section story-approach" id="approach" aria-labelledby="approach-title" data-figma-node="519:8560">
+      <div class="story-container">
+        <p class="section-label">שיטת העבודה שלנו</p>
+        <div class="story-approach-intro">
+          <h2 id="approach-title" class="type-h2">איך בוחרים<br>בין חלופות?</h2>
+          <div class="story-copy">
+            <p class="type-body">מתחילים בשאלה שמעסיקה את צוות התכנון. למשל, איך מצמצמים סנוור ליד החלון ועדיין מכניסים מספיק אור לעומק החדר?</p>
+            <p class="type-body story-muted">מדמים את אותו חלל עם כמה פתרונות הצללה, משווים את כמות האור ואת עומס הקירור ובוחרים עם האדריכלים את עומק ההצללה ואת הזווית שלה.</p>
+          </div>
+        </div>
+        <div class="story-motion story-comparison" data-figma-node="519:8720" aria-labelledby="shading-title">
+          <h3 id="shading-title" class="type-h3">מה משתנה כשמוסיפים הצללה חיצונית?</h3>
+          <div class="story-comparison-views">
+            <figure>
+              <div class="story-comparison-image story-comparison-image--unshaded">
+                <img src="../assets/about/exterior-shading-comparison.webp" alt="שמש ישירה חודרת מבעד לזיגוג ויוצרת כתמי אור על הרצפה ומשטחי העבודה" width="1774" height="887" loading="lazy" decoding="async">
+              </div>
+              <figcaption>חזית ללא הצללה</figcaption>
+            </figure>
+            <figure>
+              <div class="story-comparison-image story-comparison-image--shaded">
+                <img src="../assets/about/exterior-shading-comparison.webp" alt="אותו חלל עם מערכת הצללה מחוץ לזיגוג ואור יום רך יותר באזור העבודה" width="1774" height="887" loading="lazy" decoding="async">
+              </div>
+              <figcaption>אותו חלל עם הצללה חיצונית</figcaption>
+            </figure>
+          </div>
+          <dl class="story-comparison-effects">
+            <div><dt>אקלים</dt><dd>ההצללה מיירטת חלק מקרינת השמש לפני שהיא מגיעה לזיגוג.</dd></div>
+            <div><dt>נוחות</dt><dd>פחות שמש ישירה על משטחי העבודה יכולה להפחית סינוור ולשפר את תחושת הנוחות.</dd></div>
+            <div><dt>אנרגיה</dt><dd>פחות חום נכנס לחלל ועומס הקירור עשוי לרדת. בודקים גם שנשאר מספיק אור יום כדי לצמצם את הצורך בתאורה מלאכותית.</dd></div>
+          </dl>
+          <p class="story-comparison-note">המחשה תכנונית. מידת ההשפעה נקבעת לפי הכיוון, תנאי האקלים, הזיגוג וגאומטריית ההצללה.</p>
+        </div>
+        <section class="story-disciplines" aria-labelledby="disciplines-title">
+          <h3 id="disciplines-title" class="type-h3">איך זה עובד בתכנון</h3>
+          <dl>
+            <div>
+              <dt lang="en" dir="ltr">Engineering Intelligence</dt>
+              <dd class="type-body">מחברים ידע הנדסי, נתונים וניסיון כדי לזהות מה חשוב לבדוק ולתרגם ממצאים להחלטות.</dd>
+            </div>
+            <div>
+              <dt lang="en" dir="ltr">Simulation Driven Design</dt>
+              <dd class="type-body">משווים חלופות בעזרת סימולציות של שמש, רוח, אור טבעי ואנרגיה כבר בשלבים המוקדמים.</dd>
+            </div>
+            <div>
+              <dt lang="en" dir="ltr">Performance Engineering</dt>
+              <dd class="type-body">מגדירים יעדי נוחות ואנרגיה ובודקים איך המעטפת והמערכות עומדות בהם לאורך התכנון.</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="story-section story-value" id="value" aria-labelledby="value-title" data-figma-node="519:8604">
+      <div class="story-container">
+        <p class="section-label">הערך שאנחנו מביאים לפרויקט</p>
+        <h2 id="value-title" class="type-h2">ודאות. מהירות.<br>יתרון תכנוני.</h2>
+        <p class="type-body story-value-intro story-muted">הערך שלנו נמדד באיכות ההחלטות ובתוצאה התכנונית. אנחנו עוזרים ללקוחות להבין את משמעות הבחירות שלהם לפני שהן הופכות לטעויות יקרות, ומלווים אותם מעבר לדוח או לנקודת בדיקה בודדת.</p>
+        <div class="story-outcomes">
+          <article class="story-outcome story-outcome-confidence" data-figma-node="519:8619">
+            <div class="story-outcome-art" aria-hidden="true"><img src="../assets/about/outcome-confidence-hover.png" alt="" width="389" height="161" loading="lazy"></div>
+            <p class="type-eyebrow" dir="ltr">01</p><h3 class="type-h3">יותר ביטחון</h3><p class="type-body">להבין את ההשלכות, לבחון חלופות ולקבל החלטות מבוססות.</p>
+          </article>
+          <article class="story-outcome story-outcome-efficiency" data-figma-node="519:8614">
+            <div class="story-outcome-art" aria-hidden="true"><img src="../assets/about/outcome-efficiency-hover.png" alt="" width="389" height="161" loading="lazy"></div>
+            <p class="type-eyebrow" dir="ltr">02</p><h3 class="type-h3">יותר יעילות</h3><p class="type-body">לזהות בעיות מוקדם, לצמצם סבבי תיקונים ולהתקדם מהר יותר.</p>
+          </article>
+          <article class="story-outcome story-outcome-value" data-figma-node="519:8609">
+            <div class="story-outcome-art" aria-hidden="true"><img src="../assets/about/outcome-value-hover.png" alt="" width="389" height="161" loading="lazy"></div>
+            <p class="type-eyebrow" dir="ltr">03</p><h3 class="type-h3">יותר ערך</h3><p class="type-body">לשפר ביצועים, איכות תכנון ושימוש במשאבים לאורך חיי הפרויקט.</p>
+          </article>
+        </div>
+        <div class="story-comparison story-example">
+          <h3 class="type-h3">סומייל דרום, תל אביב · מהרוח במגדלים ועד לצל ברחוב</h3>
+          <div class="story-comparison-views">
+            <figure>
+              <img src="../assets/project-single/gallery-wind-desktop.jpg" alt="הדמיית זרימת הרוח סביב שני מגדלי סומייל דרום" width="1006" height="562" loading="lazy" decoding="async">
+              <figcaption>בסימולציית הרוח זיהינו אזורים חשופים והשווינו בין חלופות למיקום המרפסות ולצורת החזיתות.</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/project-single/gallery-pergola-desktop.jpg" alt="הדמיית הפרגולה מעל המרחב הציבורי במתחם" width="900" height="507" loading="lazy" decoding="async">
+              <figcaption>במודל פרמטרי בדקנו כמה רפפות נדרשות ובאיזו זווית להציב אותן כדי להצל על בתי הקפה ושבילי ההליכה.</figcaption>
+            </figure>
+          </div>
+          <a href="../projects/project-02/">לתיאור המלא של פרויקט סומייל דרום</a>
+        </div>
+      </div>
+    </section>
+
+    <figure class="story-service-image" data-figma-node="519:8594">
+      <img src="../assets/about/service-full-width.png" alt="הדמיה אדריכלית של מבנה מסחרי מוקף צמחייה" width="1400" height="524" loading="lazy" decoding="async">
+    </figure>
+
+    <section class="story-section story-agenda" id="agenda" aria-labelledby="agenda-title" data-figma-node="519:8595">
+      <img class="story-agenda-symbol" src="../assets/about/agenda-ambient-wawa-symbol.png" alt="" width="970" height="894" loading="lazy" aria-hidden="true">
+      <div class="story-container">
+        <p class="type-eyebrow" dir="ltr">OUR AGENDA</p>
+        <h2 id="agenda-title" class="type-h2">הופכים רגולציה<br>להזדמנות תכנונית.</h2>
+        <p class="type-body story-agenda-copy">עמידה בדרישות היא נקודת מוצא. אנחנו משתמשים בידע הנדסי, בסימולציות ובניתוח ביצועים כדי לזהות אפשרויות טובות יותר בתוך המורכבות.</p>
+        <div class="story-advantage">
+          <p class="type-h3">קיימות היא דרישת סף.</p>
+          <p class="type-h2"><bdi class="story-intelligence">Intelligence</bdi> הוא היתרון התחרותי.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section story-change" aria-labelledby="change-title" data-figma-node="519:8649">
+      <img class="story-change-image" src="../assets/about/changing-world-background.png" alt="" width="2150" height="1045" loading="lazy" aria-hidden="true">
+      <div class="story-container">
+        <h2 id="change-title" class="type-h2">חדשנות ופיתוח<br><span>טכנולוגי</span></h2>
+        <div class="story-change-copy">
+          <p class="type-body">מה יקרה לרוח ברחוב אם נשנה את גובה המגדל? כמה אור יגיע לדירות אם נקרב בין הבניינים?</p>
+          <p class="type-body">ב־<a href="../solutions/wawa-isp/" dir="ltr">WAWA ISP</a> אנחנו משלבים בדיקות רוח, אור יום וצריכת אנרגיה כבר בשלב הסקיצה. כך צוות התכנון יכול להשוות בין אפשרויות הבינוי כשהמיקום והגובה של המבנים עדיין פתוחים לשינוי.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section story-future" id="future" aria-labelledby="future-title" data-figma-node="519:8624">
+      <div class="story-container">
+        <p class="section-label">הפרק הבא של <bdi>WAWA</bdi></p>
+        <h2 id="future-title" class="type-h2">שותפה להחלטות.<br>לאורך חיי הפרויקט.</h2>
+        <p class="type-body story-vision story-muted">אנחנו מפתחים כלים שיאפשרו לצוותים לחזור ולבדוק את יעדי הפרויקט בכל שלב. בעזרת אוטומציה ובינה מלאכותית נוכל לזהות מוקדם מתי שינוי בתכנון משפיע על הנוחות במבנה או על צריכת האנרגיה שלו.</p>
+        <p class="type-eyebrow story-positioning" dir="ltr">The building intelligence company</p>
+        <div class="story-directions">
+          <h3 class="type-h3">כיווני ההתפתחות שלנו</h3>
+          <article class="story-direction"><div><h4 class="type-h3">שותפויות אסטרטגיות וליווי מתמשך</h4><p class="type-body">להכיר את הארגון, לרכז את המורכבות ולהביא ערך לאורך הדרך.</p></div><p class="type-eyebrow" dir="ltr">Partnership</p></article>
+          <article class="story-direction"><div><h4 class="type-h3">בינה הנדסית לאורך חיי הפרויקט</h4><p class="type-body">שירותים מתמשכים המחברים תכנון, ביצועים וקבלת החלטות.</p></div><p class="type-eyebrow" dir="ltr">Continuous Intelligence</p></article>
+          <article class="story-direction"><div><h4 class="type-h3">מוצרים דיגיטליים ופלטפורמות</h4><p class="type-body">בחינת כלים חדשים להנגשת ידע, סימולציות ובינה הנדסית.</p></div><p class="type-eyebrow" dir="ltr">Digital Products</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer" class="beam-footer">
+    <div class="footer-cursor-glow" aria-hidden="true"></div>
+    <div class="footer-beam" aria-hidden="true"></div>
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-intro">
+          <p class="footer-eyebrow" dir="ltr">WAWA · DESIGN INTELLIGENCE</p>
+          <h2>מתכננים פרויקט?</h2>
+          <p class="footer-subtitle">בואו נבחן מה נכון לבדוק כבר עכשיו</p>
+          <a class="footer-talk" href="../contact-us/">בואו נדבר <span aria-hidden="true">↖</span></a>
+        </div>
+        <nav class="footer-column" aria-label="ניווט בתחתית האתר">
+          <h3 dir="ltr">WAWA</h3>
+          <a href="../">ראשי</a>
+          <a href="../about-us-our-story/">מי אנחנו</a>
+          <a href="../about-us-our-team/">הצוות</a>
+          <a href="../about-us-careers/">קריירה</a>
+          <a href="../projects/">פרויקטים</a>
+          <a href="../articles/">מאמרים</a>
+          <a href="../press/">תקשורת</a>
+          <a href="../#awards">פרסים והישגים</a>
+          <a href="../contact-us/">יצירת קשר</a>
+        </nav>
+        <nav id="footer-services" class="footer-column" aria-label="תחומי התמחות">
+          <h3>תחומי התמחות</h3>
+          <a href="../solutions/green-building/">בנייה ירוקה</a>
+          <a href="../solutions/wind/">סימולציות רוח ונוחות הולכי רגל <bdi dir="ltr">(CFD)</bdi></a>
+          <a href="../solutions/parametric-design/">תכנון פרמטרי</a>
+          <a href="../solutions/leed/"><bdi dir="ltr">LEED</bdi></a>
+        </nav>
+        <div class="footer-column footer-contact">
+          <h3>נשמח להכיר</h3>
+          <a class="footer-contact-detail" href="mailto:office@gbwawa.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><bdi>office@gbwawa.com</bdi></a>
+          <a class="footer-contact-detail" href="tel:+97237325126"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3.1L11 7.6 9.1 9.4a15 15 0 0 0 5.5 5.5l1.8-1.9 4.1 1.3v3.1a2.1 2.1 0 0 1-2.3 2.1A17.5 17.5 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3Z"/></svg><bdi dir="ltr">03–7325126</bdi></a>
+          <p class="footer-contact-detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg><span>קרליבך 27, תל אביב</span></p>
+          <nav class="footer-legal-links" aria-label="מידע משפטי">
+            <a href="../accessibility/">הצהרת נגישות</a>
+            <a href="../privacy-policy/">מדיניות פרטיות</a>
+          </nav>
+          <nav class="footer-socials" aria-label="WAWA ברשתות החברתיות">
+            <a href="#reference" data-reference="https://www.instagram.com/gb.wawa?obrf=MXJjMWQxam83cXE0Yg%3D%3D&amp;utm_source=qr" aria-label="WAWA באינסטגרם"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+<a href="#reference" data-reference="https://www.facebook.com/share/1C8jUYN7HM/?mibextid=wwXIfr" aria-label="WAWA בפייסבוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A23 23 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8"/></svg></a>
+<a href="#reference" data-reference="https://www.tiktok.com/@wawagreenbuilding?_r=1&amp;_t=ZS-9BTuzo0Ow7w" aria-label="WAWA בטיקטוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v6.5a6.5 6.5 0 1 1-5.5-6.424v4.11a2.5 2.5 0 1 0 1.5 2.314V2h4a6 6 0 0 0 5 5.917Z"/></svg></a>
+<a href="#reference" data-reference="https://www.linkedin.com/company/wawa---green-building-consulting-&amp;-design/" aria-label="WAWA בלינקדאין"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4"/><circle cx="7.5" cy="6.8" r=".6"/></svg></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-divider" aria-hidden="true"></div>
+    </div>
+    <div class="footer-wordmark" role="img" aria-label="WAWA">
+      <img class="footer-wordmark-base" src="../assets/footer-wawa.svg" width="2676" height="447" alt="" aria-hidden="true">
+      <span class="footer-wordmark-glow" aria-hidden="true"><span class="footer-wordmark-light"></span></span>
+    </div>
+  </footer>
+
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script type="module" src="../inner-page.js"></script>
+  <script type="module" src="../reference.js"></script>
+</body>
+</html>
