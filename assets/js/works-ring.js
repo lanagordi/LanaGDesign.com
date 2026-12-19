@@ -15,6 +15,7 @@ const ticks   = [...section.querySelectorAll('.wr-ticks i')];
 const prevBtn = section.querySelector('[data-prev]');
 const nextBtn = section.querySelector('[data-next]');
 const foot = section.querySelector('.wr-foot');
+const status = section.querySelector('[data-project-status]');
 const out = {
   index: foot.querySelector('[data-index]'),
   title: foot.querySelector('[data-title]'),
@@ -72,7 +73,11 @@ function render() {
 function setActive(i) {
   active = i;
   const d = plates[i].dataset;
-  plates.forEach((p, k) => p.classList.toggle('is-front', k === i));
+  plates.forEach((p, k) => {
+    p.classList.toggle('is-front', k === i);
+    if (k === i) p.setAttribute('aria-current', 'true');
+    else p.removeAttribute('aria-current');
+  });
   ticks.forEach((t, k) => t.classList.toggle('on', k === i));
   if (out.index) out.index.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(N).padStart(2, '0')}`;
   out.link.href = plates[i].href;
@@ -115,14 +120,22 @@ function go(i) {
   gsap.to(S, { angle: target, duration: reduced ? 0 : 1.3, ease: 'power3.inOut', overwrite: true,
     onComplete: () => {
       S.vel = 0;
+      // Announce deliberate selections once, never the auto-rotation or scrambled letters.
+      const index = (i + N) % N;
+      const { name, meta } = plates[index].dataset;
+      status.textContent = `${index + 1} of ${N}, ${name}, ${meta}`;
       resume = gsap.delayedCall(1.6, () => { if (S.mode === 'glide') S.mode = 'auto'; });
     } });
 }
 prevBtn.addEventListener('click', () => go(active - 1));
 nextBtn.addEventListener('click', () => go(active + 1));
 stage.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
-  if (e.key === 'ArrowLeft')  { e.preventDefault(); go(active - 1); }
+  if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  const delta = e.key === 'ArrowRight' ? 1 : -1;
+  const focused = plates.indexOf(document.activeElement);
+  if (focused === -1) go(active + delta);
+  else plates[(focused + delta + N) % N].focus({ preventScroll: true });
 });
 let drag = null;
 plates.forEach((p, i) => {
@@ -201,8 +214,9 @@ if (!reduced) {
   gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 75%' } })
     .from(split.chars, { yPercent: 110, duration: 1.1, stagger: 0.03, ease: 'expo.out' }, 0)
     // fade the perspective stage, not the 3D group: opacity on a preserve-3d element flattens it
-    .from(stage, { autoAlpha: 0, duration: 1.2, ease: 'power2.out' }, 0.1)
+    // Keep links in the tab order before the scroll-triggered fade starts.
+    .from(stage, { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0.1)
     .from(tilt, { rotationX: 24, scale: 0.8, y: 80, duration: 1.8, ease: 'expo.out' }, 0.1)
     .from(ghost, { autoAlpha: 0, duration: 1.4 }, 0.4)
-    .from(section.querySelectorAll('.wr-foot > *'), { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'expo.out' }, 0.5);
+    .from(section.querySelectorAll('.wr-foot > *'), { y: 24, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out' }, 0.5);
 }

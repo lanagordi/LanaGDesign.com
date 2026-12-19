@@ -7,6 +7,9 @@ const nav    = document.querySelector('.nav');
 const burger = document.querySelector('.burger');
 const menu   = document.querySelector('.menu');
 const panel  = menu.querySelector('.menu__panel');
+// The toggle lives in the header, outside the drawer. Keep both available.
+const background = document.querySelectorAll('body > main, body > footer, .nav__logo');
+const burgerLabel = burger.querySelector('.sr-only');
 const veil   = menu.querySelector('.menu__veil');
 const brand  = menu.querySelector('.menu__brand');
 const logo   = brand.querySelector('.menu__logo');
@@ -38,12 +41,14 @@ const plus = menu.querySelector('.menu__plus');
 const pop  = menu.querySelector('.menu__pop');
 const copyBtn = pop.querySelector('[data-copy]');
 const copyLabel = pop.querySelector('[data-copy-label]');
-function togglePop(show = pop.hidden) {
+function togglePop(show = plus.getAttribute('aria-expanded') !== 'true') {
   plus.setAttribute('aria-expanded', String(show));
+  pop.inert = !show;
   if (show) {
     pop.hidden = false;
     if (!reduced) gsap.fromTo(pop, { autoAlpha: 0, y: 8, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'expo.out', overwrite: true });
   } else if (!pop.hidden) {
+    if (pop.contains(document.activeElement)) plus.focus({ preventScroll: true });
     if (reduced) { pop.hidden = true; return; }
     gsap.to(pop, { autoAlpha: 0, y: 6, scale: 0.96, duration: 0.25, ease: 'power2.in', overwrite: true, onComplete: () => { pop.hidden = true; } });
   }
@@ -63,7 +68,8 @@ function openMenu() {
   if (open) return;
   open = true;
   burger.setAttribute('aria-expanded', 'true');
-  menu.setAttribute('aria-hidden', 'false');
+  burgerLabel.textContent = 'Close menu';
+  background.forEach(el => { el.inert = true; });
   menu.inert = false;
   menu.classList.add('is-open');
   document.documentElement.classList.add('menu-open');
@@ -87,19 +93,23 @@ function openMenu() {
     .fromTo(logo, { filter: 'blur(14px)', scale: 0.96 }, { filter: 'blur(0px)', scale: 1, duration: 1.3 }, 0.15)
     .fromTo(strokes, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: { each: 0.07, from: 'random' } }, 0.2)
     .fromTo(tag, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0.75)
-    .add(() => links[0].focus({ preventScroll: true }), 0.5);
+    .add(() => {
+      if (!panel.contains(document.activeElement)) links[0].focus({ preventScroll: true });
+    }, 0.5);
 }
 
 function closeMenu(after) {
   if (!open) return;
   open = false;
   burger.setAttribute('aria-expanded', 'false');
+  burgerLabel.textContent = 'Menu';
+  if (menu.contains(document.activeElement)) burger.focus({ preventScroll: true });
+  menu.inert = true;
   clearInterval(clockTimer);
   togglePop(false);
   const done = () => {
     menu.classList.remove('is-open');
-    menu.setAttribute('aria-hidden', 'true');
-    menu.inert = true;
+    background.forEach(el => { el.inert = false; });
     document.documentElement.classList.remove('menu-open');
     if (after) after();
   };
@@ -113,20 +123,21 @@ function closeMenu(after) {
 }
 
 menu.inert = true;
+nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
 burger.addEventListener('click', () => (open ? closeMenu() : openMenu()));
 veil.addEventListener('click', () => closeMenu());
 addEventListener('keydown', (e) => {
   if (!open) return;
   if (e.key === 'Escape') {
-    if (!pop.hidden) { togglePop(false); plus.focus(); return; }
+    if (plus.getAttribute('aria-expanded') === 'true') { togglePop(false); plus.focus(); return; }
     closeMenu(); burger.focus();
   }
-  // keep Tab inside the burger + panel while the menu is open
-  if (e.key === 'Tab') {
-    const items = [burger, ...panel.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    const items = [burger, ...panel.querySelectorAll('a[href], button:not([disabled])')]
+      .filter(el => !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    const i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(Math.max(0, i) + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
   }
 });
 
@@ -140,6 +151,7 @@ links.forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
   closeMenu(() => {
     if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
@@ -153,6 +165,6 @@ menu.querySelector('[data-top]').addEventListener('click', (e) => {
 let lastY = scrollY;
 addEventListener('scroll', () => {
   const y = scrollY;
-  if (!open) nav.classList.toggle('is-hidden', y > lastY && y > 160);
+  if (!open) nav.classList.toggle('is-hidden', y > lastY && y > 160 && !nav.querySelector(':focus-visible'));
   lastY = y;
 }, { passive: true });

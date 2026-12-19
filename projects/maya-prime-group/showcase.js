@@ -175,7 +175,7 @@
     paint(window.scrollY / distance);
 
     const script = document.createElement("script");
-    script.src = "app.js";
+    script.src = "app.js?v=2";
     await new Promise((resolve, reject) => {
       script.onload = resolve;
       script.onerror = reject;
@@ -200,6 +200,7 @@
   mountLanding().catch(() => {
     // The link also opens the original site if this file is viewed outside an HTTP server.
     enter.querySelector("span").textContent = "כניסה לפרויקט";
+    enter.removeAttribute("aria-label");
     enter.classList.add("direct-entry");
   });
 })();

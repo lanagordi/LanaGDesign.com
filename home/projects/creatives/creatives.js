@@ -10,6 +10,8 @@ const sound = playback.querySelector('[data-sound]');
 const pause = playback.querySelector('[data-pause]');
 const full = playback.querySelector('[data-full]');
 const source = carousel.querySelector('.source');
+source.target = '_blank';
+source.rel = 'noopener';
 
 // One video serves all local reels. Only the settled, visible card requests its file.
 const video = document.createElement('video');

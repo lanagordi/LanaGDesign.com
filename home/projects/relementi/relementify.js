@@ -68,6 +68,7 @@ const demo = document.querySelector('.demo video');
 let resumeDemo = false;
 
 for (const film of document.querySelectorAll('.film')) {
+  if (cinema.showModal) film.setAttribute('aria-haspopup', 'dialog');
   film.addEventListener('click', event => {
     if (!cinema.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

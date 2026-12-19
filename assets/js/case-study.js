@@ -89,17 +89,19 @@ function displayItem(index) {
   image.src = item.href;
   image.width = source.getAttribute('width');
   image.height = source.getAttribute('height');
-  setZoom(false);
+  if (viewer.open) setZoom(false);
   item.dispatchEvent(new Event('viewerselect', { bubbles: true }));
 }
 
 document.querySelectorAll('a[data-view]').forEach(link => {
+  if (viewer.showModal) link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     items = [...document.querySelectorAll('a[data-view="' + link.dataset.view + '"]')];
-    viewer.showModal();
     displayItem(items.indexOf(link));
+    viewer.showModal();
+    setZoom(false);
   });
 });
 viewer.querySelectorAll('[data-step]').forEach(button => {
@@ -116,6 +118,8 @@ canvas.addEventListener('click', event => {
   else if (viewer.dataset.view !== 'website') zoom.click();
 });
 viewer.addEventListener('keydown', event => {
+  // Let the browser pan a magnified image when the scroll region has focus.
+  if (event.target === canvas && canvas.scrollWidth > canvas.clientWidth) return;
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault();
     displayItem(current + (event.key === 'ArrowRight' ? 1 : -1));

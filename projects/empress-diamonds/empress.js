@@ -4,6 +4,7 @@ const screen = cinema.querySelector('.cinema__screen');
 const close = cinema.querySelector('button');
 
 document.querySelectorAll('[data-video]').forEach(link => {
+  if (cinema.showModal) link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     if (!cinema.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

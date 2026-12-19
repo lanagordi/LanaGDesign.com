@@ -61,17 +61,18 @@ mm.add('(prefers-reduced-motion: reduce)', () => {
 });
 
 mm.add('(prefers-reduced-motion: no-preference)', () => {
+  // The heading already has its full name. Preserve real paragraph text and emphasis.
   const firstName = SplitText.create('.a-first', { type: 'chars', mask: 'chars', aria: 'hidden' });
   const surname = SplitText.create(last, { type: 'chars', mask: 'chars', aria: 'hidden' });
-  const intro = SplitText.create('.a-intro p', { type: 'lines', mask: 'lines' });
+  const intro = SplitText.create('.a-intro p', { type: 'lines', mask: 'lines', aria: 'none' });
 
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .fromTo(motion, { entrance: 0 }, { entrance: 1, duration: 1.85, ease: 'none', onUpdate: invalidate }, 0)
     .from(firstName.chars, { yPercent: 115, duration: 1.25, stagger: 0.06 }, 0.3)
     .from(surname.chars, { yPercent: 115, duration: 1.25, stagger: 0.035 }, 0.45)
-    .from('.nav > *', { y: -16, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.62)
+    .from('.nav > *', { y: -16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.62)
     .from(intro.lines, { yPercent: 100, duration: 1.05, stagger: 0.08 }, 0.82)
-    .from('.a-cta > *', { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 1.05);
+    .from('.a-cta > *', { y: 20, opacity: 0, duration: 0.9, stagger: 0.1 }, 1.05);
 
   gsap.timeline({ scrollTrigger: {
     trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.32, toggleClass: 'is-scrolling',

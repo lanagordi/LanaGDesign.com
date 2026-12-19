@@ -61,7 +61,7 @@
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/embla.min.js"></script>
   <script defer src="model.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -123,11 +123,11 @@
       <section class="checkin dark" id="checkin" data-route="left" aria-labelledby="checkin-title">
         <div class="container checkin-grid">
           <div class="section-lead"><p class="eyebrow light">תיאום ביקור</p><h2 id="checkin-title">נעים להכיר.</h2><p>השאירו פרטים לביקור אישי במגדל.</p></div>
-          <form class="contact-form compact-form" autocomplete="off">
-            <label>שם מלא<input type="text" required minlength="2" maxlength="80" autocomplete="off"></label>
-            <label>טלפון<input type="tel" required inputmode="tel" pattern="[+]?[0-9][0-9 &#x5c;-]{6,18}" maxlength="20" autocomplete="off"></label>
-            <label>דוא״ל<input type="email" required maxlength="150" autocomplete="off"></label>
-            <div class="form-bottom"><button class="button button-ivory demo-send" type="button">לתיאום ביקור <svg class="icon"><use href="#i-arrow"/></svg></button><span class="form-status" role="status">טופס הדגמה מקומי</span></div>
+          <form class="contact-form compact-form" aria-labelledby="checkin-title" aria-describedby="checkin-status">
+            <label>שם מלא<input type="text" required minlength="2" maxlength="80" autocomplete="section-checkin name"></label>
+            <label>טלפון<input type="tel" required inputmode="tel" pattern="[+]?[0-9][0-9 &#x5c;-]{6,18}" maxlength="20" autocomplete="section-checkin tel"></label>
+            <label>דוא״ל<input type="email" required maxlength="150" autocomplete="section-checkin email"></label>
+            <div class="form-bottom"><button class="button button-ivory demo-send" type="submit">לתיאום ביקור <svg class="icon"><use href="#i-arrow"/></svg></button><span class="form-status" id="checkin-status" role="status">טופס הדגמה מקומי</span></div>
           </form>
         </div>
       </section>
@@ -219,7 +219,7 @@
         <img class="contact-photo" src="assets/images/home.webp" width="1672" height="941" loading="lazy" alt=""><div class="contact-shade"></div>
         <div class="container contact-grid"><div><p class="eyebrow light reveal">תיאום פגישה אישית</p><h2 id="contact-title" class="reveal"><span class="paired-line">בואו לראות</span> <span class="paired-line">את הנוף.</span></h2><p class="lead">נכיר את המגדל ואת הבית שמתאים לכם.</p>
           <details class="studio-details"><summary>פרטי סטודיו התצוגה</summary><address>שדרות גני האור 18, ראשון לציון<br><bdi>03-000-3612</bdi> · <bdi>studio@mayaprime.example</bdi></address></details></div>
-          <form class="contact-form closing-form" autocomplete="off"><label>שם מלא<input type="text" minlength="2" maxlength="80" required autocomplete="off"></label><label>טלפון<input type="tel" inputmode="tel" pattern="[+]?[0-9][0-9 &#x5c;-]{6,18}" maxlength="20" required autocomplete="off"></label><label>דוא״ל<input type="email" maxlength="150" required autocomplete="off"></label><div class="form-bottom"><button class="button button-ivory demo-send" type="button">לתיאום פגישה <svg class="icon"><use href="#i-arrow"/></svg></button><span class="form-status" role="status">טופס הדגמה מקומי</span></div></form>
+          <form class="contact-form closing-form" aria-labelledby="contact-title" aria-describedby="contact-status"><label>שם מלא<input type="text" minlength="2" maxlength="80" required autocomplete="section-contact name"></label><label>טלפון<input type="tel" inputmode="tel" pattern="[+]?[0-9][0-9 &#x5c;-]{6,18}" maxlength="20" required autocomplete="section-contact tel"></label><label>דוא״ל<input type="email" maxlength="150" required autocomplete="section-contact email"></label><div class="form-bottom"><button class="button button-ivory demo-send" type="submit">לתיאום פגישה <svg class="icon"><use href="#i-arrow"/></svg></button><span class="form-status" id="contact-status" role="status">טופס הדגמה מקומי</span></div></form>
         </div>
       </section>
     </div>

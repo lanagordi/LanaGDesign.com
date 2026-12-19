@@ -574,7 +574,7 @@
     const headHeight = hash === "#top" ? 0 : headerHeight();
     const y = pageTop(target) - headHeight;
     window.scrollTo({top:y,behavior:(!motionPreference.matches && Math.abs(y-scrollY) < innerHeight*1.7) ? "smooth" : "instant"});
-    if (hash !== "#top" && event.detail === 0) {
+    if (event.detail === 0) {
       target.tabIndex = -1;target.focus({preventScroll:true});
     }
   }));
@@ -636,7 +636,6 @@
       if (!form.reportValidity()) return;
       status.textContent = "זו הדגמה בלבד. הפרטים לא נשלחו.";
     }
-    $(".demo-send",form).addEventListener("click",preview);
     form.addEventListener("submit",preview);
     form.addEventListener("input",() => {status.textContent="טופס הדגמה מקומי";});
   });
