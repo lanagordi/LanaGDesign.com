@@ -15,8 +15,8 @@ if (wordpress) {
 
 function check(input) {
   let message = '';
-  if (input === name && !input.value.trim()) message = 'Please enter your name.';
-  if (input === email && !email.validity.valid) message = 'Please enter a valid email address.';
+  if (input === name && !input.value.trim()) message = 'Enter your name.';
+  if (input === email && !email.validity.valid) message = 'Enter a valid email.';
   input.setAttribute('aria-invalid', String(!!message));
   document.getElementById(input.id + '-error').textContent = message;
   return !message;

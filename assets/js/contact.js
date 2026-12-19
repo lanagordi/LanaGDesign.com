@@ -114,9 +114,9 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
     .to('.contact__title', { xPercent: -18, yPercent: -55 }, 0)
     .to('.contact__art', { yPercent: 14, scale: .87 }, 0)
     .to(dots, { yPercent: -8 }, 0);
-  gsap.from('.site-footer__invite > *', {
-    y: 56, opacity: .1, stagger: .13, ease: 'power1.out',
-    scrollTrigger: { trigger: '.site-footer__invite', start: 'top bottom', end: '70% 85%', scrub: .35 },
+  gsap.from('.site-footer__invite', {
+    y: 36, opacity: .25, ease: 'power1.out',
+    scrollTrigger: { trigger: '.site-footer', start: 'top bottom', end: 'top 65%', scrub: .35 },
   });
   const reveal = gsap.to(video, { filter: 'grayscale(0) contrast(1)', duration: .5, paused: true });
   const events = new AbortController();
@@ -165,16 +165,15 @@ motion.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-p
   const lens = film.querySelector('.contact__lens');
   const detail = lens.querySelector('canvas');
   const context = detail.getContext('2d');
-  const show = gsap.fromTo(lens, { opacity: 0, scale: .84 }, {
+  const show = gsap.fromTo(lens, { opacity: 0, scale: .84, xPercent: -50, yPercent: -50 }, {
     opacity: 1, scale: 1, duration: .36, ease: 'power3.out', paused: true,
   });
   const setX = gsap.quickSetter(lens, 'x', 'px');
   const setY = gsap.quickSetter(lens, 'y', 'px');
-  let box, size, frame;
+  let box, size, frame, ratio;
   const center = { x: 0, y: 0 };
   function renderLens() {
     if (!box || video.readyState < 2) return;
-    const ratio = video.videoWidth / box.width;
     const crop = size * ratio / 1.18;
     const x = center.x * ratio - crop / 2;
     const y = center.y * ratio - crop / 2;
@@ -192,19 +191,24 @@ motion.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-p
   const moveY = gsap.quickTo(center, 'y', follow);
   film.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || event.buttons || video.readyState < 2) return;
+    const bounds = film.getBoundingClientRect();
+    const scale = film.offsetWidth / bounds.width;
+    const x = (event.clientX - bounds.left) * scale;
+    const y = (event.clientY - bounds.top) * scale;
     if (!box) {
-      box = film.getBoundingClientRect();
+      box = bounds;
+      ratio = video.videoWidth / film.offsetWidth;
       size = lens.offsetWidth;
       detail.width = detail.height = Math.round(size * Math.min(2, devicePixelRatio));
-      center.x = event.clientX - box.left;
-      center.y = event.clientY - box.top;
+      center.x = x;
+      center.y = y;
       renderLens();
       if (video.requestVideoFrameCallback) frame = video.requestVideoFrameCallback(nextFrame);
       else gsap.ticker.add(renderLens);
       show.play();
     }
-    moveX(event.clientX - box.left, center.x);
-    moveY(event.clientY - box.top, center.y);
+    moveX(x, center.x);
+    moveY(y, center.y);
   }, options);
   function hide() {
     if (!box) return;

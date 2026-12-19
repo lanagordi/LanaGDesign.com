@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -75,7 +75,7 @@
 <link rel="stylesheet" href="assets/css/hero.css?v=26">
 <link rel="stylesheet" href="assets/css/menu.css?v=21">
 <link rel="stylesheet" href="assets/css/home.css?v=38">
-<link rel="stylesheet" href="assets/css/contact.css?v=1">
+<link rel="stylesheet" href="assets/css/contact.css?v=2">
 </head>
 <body id="top">
 
@@ -92,8 +92,9 @@
   <section class="contact" id="inquiry" aria-labelledby="inquiry-title" tabindex="-1">
     <canvas class="contact__dots" aria-hidden="true"></canvas>
     <div class="contact__layout">
-      <h1 class="contact__title" id="inquiry-title" aria-label="Contact us">
-        <span class="contact__type">Contact</span> <span class="sr-only">us</span>
+      <h1 class="contact__title" id="inquiry-title">
+        <span class="sr-only">Contact us</span>
+        <span class="contact__type" aria-hidden="true">Contact</span>
         <svg class="contact__script" viewBox="0 0 176 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path pathLength="1" stroke-width="5" d="M9 49C23 35 40 15 43 19C46 23 11 68 19 74C29 83 73 29 82 20C72 40 50 78 65 75C84 72 112 25 133 15C154 5 149 17 139 25M133 15C104 33 145 43 137 60C130 77 94 87 94 77C94 69 132 68 165 49"/>
           <path pathLength="1" stroke-width="3.2" d="M10 102Q85 87 155 94Q138 95 116 103"/>
@@ -125,12 +126,12 @@
       </form>
 
       <div class="contact__art">
-        <div class="contact__film">
+        <div class="contact__film" role="img" aria-label="Lana working on her laptop, surrounded by orbiting design tools">
           <video muted playsinline loop preload="none" width="1080" height="1080" poster="assets/img/contact-lana.webp"
-                 aria-label="Lana working on her laptop, surrounded by orbiting design tools" src="assets/img/contact-lana.mp4"></video>
+                 id="portrait" src="assets/img/contact-lana.mp4"></video>
           <div class="contact__lens" aria-hidden="true"><canvas></canvas></div>
         </div>
-        <button class="contact__play" type="button" aria-label="Play portrait video" hidden>
+        <button class="contact__play" type="button" aria-label="Play portrait video" aria-controls="portrait" hidden>
           <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path class="play" d="M6 3.5 17 10 6 16.5Z"/>
             <path class="pause" d="M5 4h3v12H5zM12 4h3v12h-3z"/>
@@ -239,7 +240,7 @@
 <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/gsap/SplitText.min.js"></script>
 <script type="module" src="assets/js/menu.js?v=23"></script>
-<script type="module" src="assets/js/contact-form.js?v=1"></script>
-<script type="module" src="assets/js/contact.js?v=1"></script>
+<script type="module" src="assets/js/contact-form.js?v=2"></script>
+<script type="module" src="assets/js/contact.js?v=2"></script>
 </body>
 </html>
