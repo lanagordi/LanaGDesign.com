@@ -1,4 +1,4 @@
-import '../../../assets/js/case-reel.js';
+import '../../assets/js/case-reel.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const guide = document.querySelector('.guide');

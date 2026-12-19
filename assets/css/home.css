@@ -253,7 +253,7 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
   position: absolute;
   inset: 5%;
   pointer-events: none;
-  background: url("../../home/projects/drobotics/media/devices.webp") center / contain no-repeat;
+  background: url("../../projects/drobotics/media/devices.webp") center / contain no-repeat;
 }
 
 :is(.drobotics-preview, .wawa-preview)::before,
@@ -268,7 +268,7 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
   top: calc(102 / 1024 * 100%);
   width: calc(1207 / 1536 * 100%);
   height: calc(762 / 1024 * 100%);
-  background-image: url("../../home/projects/drobotics/media/site/home.webp");
+  background-image: url("../../projects/drobotics/media/site/home.webp");
   mask: url("../img/works/drobotics-frame.svg") center / 100% 100% no-repeat;
 }
 
@@ -278,7 +278,7 @@ main section[tabindex="-1"]:focus, .site-footer:focus { outline: none; }
   width: calc(243 / 1536 * 100%);
   height: calc(491 / 1024 * 100%);
   border-radius: 0 0 15% 15% / 0 0 7.5% 7.5%;
-  background-image: url("../../home/projects/drobotics/media/site/home-sm.webp");
+  background-image: url("../../projects/drobotics/media/site/home-sm.webp");
 }
 
 .wawa-preview::before { background-image: url("../../projects/wawa/media/simulation.webp"); background-size: cover; }

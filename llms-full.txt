@@ -23,7 +23,7 @@ The [project gallery](https://lanagordi.github.io/LanaGDesign.com/projects.html)
 
 ### Relementify
 
-[Product design, brand identity and motion](https://lanagordi.github.io/LanaGDesign.com/home/projects/relementi/)
+[Product design, brand identity and motion](https://lanagordi.github.io/LanaGDesign.com/projects/relementi/)
 
 Relementify is an Elementor plugin that lets designers apply a style to a widget in one click. Lana designed more than 1,000 presets, created the logo, built the website and produced short product films.
 
@@ -43,7 +43,7 @@ The case study pairs Karine Yehuda’s monogram and stationery with a 12-page br
 
 ### D-Robotics Israel
 
-[Brand identity, Hebrew website and social media](https://lanagordi.github.io/LanaGDesign.com/home/projects/drobotics/)
+[Brand identity, Hebrew website and social media](https://lanagordi.github.io/LanaGDesign.com/projects/drobotics/)
 
 A hotel lobby and a warehouse have different cleaning needs. Lana organized the robot catalog by task so visitors can compare models by floor coverage and aisle width. Each card highlights a key measurement. Product pages provide specifications and a route to book an on-site demonstration.
 
@@ -51,7 +51,7 @@ The mobile layout places four categories above the first model. A cyan circuit i
 
 ### Forbes Israel
 
-[Editorial design, live events and digital campaigns](https://lanagordi.github.io/LanaGDesign.com/home/projects/forbes/)
+[Editorial design, live events and digital campaigns](https://lanagordi.github.io/LanaGDesign.com/projects/forbes/)
 
 Lana’s work for Forbes Israel includes the Forbes Live Events website and two digital editions she led in 2025. For MODY Israel Architects, she built a gallery of portraits that open into individual profiles. For Best Doctors, she designed a Hebrew survey page inviting physicians to nominate their peers.
 
@@ -59,7 +59,7 @@ On desktop, the invitation sits over a surgical team photograph. On mobile, the 
 
 ### R&G AI Cybersecurity
 
-[Visual identity, launch film and print](https://lanagordi.github.io/LanaGDesign.com/home/projects/cyber/)
+[Visual identity, launch film and print](https://lanagordi.github.io/LanaGDesign.com/projects/cyber/)
 
 R&G stands for Reliability & Guarantee. Lana chose an eagle to represent protection and developed a horizontal logo, a stacked version for narrow spaces and an eagle-only favicon. The case study shows clear space, typography, colors and applications on social posts, business cards and outdoor signage.
 
@@ -67,7 +67,7 @@ The launch film *Seconds Apart* illustrates a security decision. A single accoun
 
 ### Elssway
 
-[Web design and development for wireless charging](https://lanagordi.github.io/LanaGDesign.com/home/projects/ellsway/)
+[Web design and development for wireless charging](https://lanagordi.github.io/LanaGDesign.com/projects/ellsway/)
 
 Lana redesigned and built the Elssway website around a visual explanation of wireless vehicle charging. A green trail follows a rider along a city street. Later, the light passes between two hands to illustrate power moving without a cable.
 
@@ -75,7 +75,7 @@ The opening scene gives visitors a direct path to explore the technology or cont
 
 ### Nerosta Industries
 
-[E-commerce, responsive design and social campaigns](https://lanagordi.github.io/LanaGDesign.com/home/projects/nerosta/)
+[E-commerce, responsive design and social campaigns](https://lanagordi.github.io/LanaGDesign.com/projects/nerosta/)
 
 Nerosta serves professional buyers looking for individual appliances and families planning outdoor kitchens. Lana gave each audience a separate way into the catalog. Equipment appears on white backgrounds for comparison, while complete kitchens appear in terrace and poolside settings.
 
@@ -91,7 +91,7 @@ The case study compares the original and redesigned layouts. It also shows socia
 
 ### Creative Showcase
 
-[Campaigns, paid advertising and short films](https://lanagordi.github.io/LanaGDesign.com/home/projects/creatives/)
+[Campaigns, paid advertising and short films](https://lanagordi.github.io/LanaGDesign.com/projects/creatives/)
 
 The collection brings together art direction, graphic design and motion work for jewellery, property management, insurance, publishing and technology brands. The reel gallery includes Yairi’s tennis bracelet and eternity ring, Gusakov’s property management and building services, Rubicon’s contractors insurance and Rotem Magen’s home and family campaigns.
 

@@ -50,7 +50,7 @@ if (window.gsap && window.ScrollTrigger) {
     const library = new Promise((resolve, reject) => {
       if (window.THREE) return resolve(window.THREE);
       const script = document.createElement('script');
-      script.src = new URL('../../../projects/maya-prime-group/vendor/three.min.js', import.meta.url);
+      script.src = new URL('../maya-prime-group/vendor/three.min.js', import.meta.url);
       script.onload = () => resolve(window.THREE);
       script.onerror = reject;
       document.head.append(script);

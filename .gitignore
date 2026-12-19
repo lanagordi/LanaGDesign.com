@@ -19,26 +19,14 @@
 !/assets/js/
 !/assets/vendor/
 
+# Only the old URLs' redirect pages belong under home.
 !/home/
 /home/*
 !/home/projects/
-/home/projects/*
-!/home/projects/creatives/
-!/home/projects/cyber/
-!/home/projects/drobotics/
-!/home/projects/ellsway/
-!/home/projects/forbes/
-!/home/projects/karine/
-!/home/projects/nerosta/
-!/home/projects/relementi/
-!/home/projects/wawa/
+/home/projects/*/*
+!/home/projects/*/index.html
 
 !/projects/
-/projects/*
-!/projects/empress-diamonds/
-!/projects/karine/
-!/projects/maya-prime-group/
-!/projects/wawa/
 
 .env*
 .DS_Store

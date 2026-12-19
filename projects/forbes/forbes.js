@@ -1,4 +1,4 @@
-import '../../../assets/js/case-reel.js';
+import '../../assets/js/case-reel.js';
 
 const comparison = document.querySelector('.compare');
 const slider = comparison.querySelector('input');
