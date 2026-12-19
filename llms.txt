@@ -7,12 +7,13 @@
 - [Home and services](https://lanagordi.github.io/LanaGDesign.com/): Branding, UI/UX, web development, graphic design, social media and campaigns.
 - [About Lana](https://lanagordi.github.io/LanaGDesign.com/about.html): Experience, design practice and tools.
 - [Projects](https://lanagordi.github.io/LanaGDesign.com/projects.html): Browse work by discipline.
-- [Full portfolio text](https://lanagordi.github.io/LanaGDesign.com/llms-full.txt): Services, background, nine case studies and contact details in one Markdown file.
+- [Full portfolio text](https://lanagordi.github.io/LanaGDesign.com/llms-full.txt): Services, background, ten case studies and contact details in one Markdown file.
 
 ## Case studies
 
 - [Relementify](https://lanagordi.github.io/LanaGDesign.com/home/projects/relementi/): Elementor plugin identity, more than 1,000 widget presets, website and product films.
 - [WAWA](https://lanagordi.github.io/LanaGDesign.com/projects/wawa/): Green building consultancy identity, interactive 3D studies and responsive Hebrew website.
+- [Karine Yehuda](https://lanagordi.github.io/LanaGDesign.com/projects/karine/): Interior design studio branding, stationery and responsive Hebrew website.
 - [D-Robotics Israel](https://lanagordi.github.io/LanaGDesign.com/home/projects/drobotics/): Visual identity, Hebrew robot catalog, mobile design and social campaigns.
 - [Forbes Israel](https://lanagordi.github.io/LanaGDesign.com/home/projects/forbes/): Live events, editorial experiences and the 2025 Best Doctors campaign.
 - [R&G AI Cybersecurity](https://lanagordi.github.io/LanaGDesign.com/home/projects/cyber/): Responsive eagle logo, brand guidelines, launch film and signage.

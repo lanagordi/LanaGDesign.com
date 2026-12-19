@@ -19,7 +19,7 @@ Lana earned a master’s degree in Mannheim, Germany. She has worked with Adobe 
 
 ## Selected projects
 
-The [project gallery](https://lanagordi.github.io/LanaGDesign.com/projects.html) includes 19 entries. The nine case studies below have their own public portfolio pages.
+The [project gallery](https://lanagordi.github.io/LanaGDesign.com/projects.html) includes 19 entries. The ten case studies below have their own public portfolio pages.
 
 ### Relementify
 
@@ -34,6 +34,12 @@ A diagonal cut keeps the letter R recognizable at icon size. The website pairs M
 [Brand identity and responsive web design](https://lanagordi.github.io/LanaGDesign.com/projects/wawa/)
 
 WAWA advises architects on green building and sustainable design. The case study includes two interactive website designs, a 3D model of how wind and light move through a city block, and a 24-page brand book.
+
+### Karine Yehuda
+
+[Brand identity and web design](https://lanagordi.github.io/LanaGDesign.com/projects/karine/)
+
+The case study pairs Karine Yehuda’s monogram and stationery with a 12-page brand book and matching desktop and mobile views of her Hebrew interior design portfolio.
 
 ### D-Robotics Israel
 
