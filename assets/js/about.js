@@ -136,7 +136,7 @@ motion.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-p
 });
 
 motion.add('(prefers-reduced-motion: no-preference)', () => {
-  const letters = SplitText.create('.bio__type', { type: 'chars' });
+  const letters = SplitText.create('.bio__type', { type: 'chars', aria: 'hidden' });
   const [word, underline] = document.querySelectorAll('.bio__script path');
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from(letters.chars, { yPercent: 112, duration: 1, stagger: 0.055 })

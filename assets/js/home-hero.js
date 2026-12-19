@@ -61,8 +61,8 @@ mm.add('(prefers-reduced-motion: reduce)', () => {
 });
 
 mm.add('(prefers-reduced-motion: no-preference)', () => {
-  const firstName = SplitText.create('.a-first', { type: 'chars', mask: 'chars' });
-  const surname = SplitText.create(last, { type: 'chars', mask: 'chars' });
+  const firstName = SplitText.create('.a-first', { type: 'chars', mask: 'chars', aria: 'hidden' });
+  const surname = SplitText.create(last, { type: 'chars', mask: 'chars', aria: 'hidden' });
   const intro = SplitText.create('.a-intro p', { type: 'lines', mask: 'lines' });
 
   gsap.timeline({ defaults: { ease: 'expo.out' } })
