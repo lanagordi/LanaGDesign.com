@@ -65,6 +65,12 @@ R&G stands for Reliability & Guarantee. Lana chose an eagle to represent protect
 
 The launch film *Seconds Apart* illustrates a security decision. A single account receives sign-ins from London and Tokyo three seconds apart. R&G blocks the Tokyo attempt while leaving the London session active.
 
+### IndieBook
+
+[Marketing design for an online bookstore](https://lanagordi.github.io/LanaGDesign.com/projects/indiebook/)
+
+Lana designed social posts, reels, stories, banners and ads for IndieBook.co.il. The case study brings together Hebrew campaigns for romance, thrillers and science fiction, seasonal promotions for Shopping IL and Black Friday, and a collection of illustrated stickers.
+
 ### Elssway
 
 [Web design and development for wireless charging](https://lanagordi.github.io/LanaGDesign.com/projects/ellsway/)
