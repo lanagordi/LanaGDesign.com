@@ -19,6 +19,7 @@
 - [R&G AI Cybersecurity](https://lanagordi.github.io/LanaGDesign.com/projects/cyber/): Responsive eagle logo, brand guidelines, launch film and signage.
 - [Elssway](https://lanagordi.github.io/LanaGDesign.com/projects/ellsway/): Website redesign and illustrations explaining wireless vehicle charging.
 - [Nerosta Industries](https://lanagordi.github.io/LanaGDesign.com/projects/nerosta/): E-commerce for professional kitchens and home cooks.
+- [GEM Dance Company](https://lanagordi.github.io/LanaGDesign.com/projects/gem/) features a bilingual website, the animated monogram and the Waggle Dance poster.
 - [Kayaks Kfar Blum](https://lanagordi.github.io/LanaGDesign.com/projects/kayakskfarblum/) covers visitor research, activity discovery and mobile ticket booking for an adventure park.
 - [Dronix](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/) explores drone delivery through UX research, a mobile prototype and a visual identity.
 - [Empress Diamonds](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.

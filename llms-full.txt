@@ -95,6 +95,12 @@ The redesigned mobile menu gives visitors direct access to tickets, the reservat
 
 Lana designed Dronix as a four-week concept for the Google UX Design Certificate. The case study follows a pharmacy owner who needs to send medication to customers who live far from the store. It shows how user interviews, paper sketches and usability tests shaped the booking flow, order review and live flight map.
 
+### GEM Dance Company
+
+[Web design, development and poster design](https://lanagordi.github.io/LanaGDesign.com/projects/gem/)
+
+Lana designed and built the [GEM Dance Company website](https://gemdanceco.com/) in Hebrew and English. Visitors can explore the repertoire, meet the dancers and find tickets by date and venue. The case study also shows GEM’s monogram in motion and the poster for Waggle Dance.
+
 ### Empress Diamonds
 
 [Jewellery website redesign, development and campaign imagery](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/)
