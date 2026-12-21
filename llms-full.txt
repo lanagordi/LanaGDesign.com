@@ -19,7 +19,7 @@ Lana earned a master’s degree in Mannheim, Germany. She has worked with Adobe 
 
 ## Selected projects
 
-The [project gallery](https://lanagordi.github.io/LanaGDesign.com/projects.html) includes 19 entries. The ten case studies below have their own public portfolio pages.
+The [project gallery](https://lanagordi.github.io/LanaGDesign.com/projects.html) includes 19 entries. The following case studies have their own public portfolio pages.
 
 ### Relementify
 
@@ -80,6 +80,14 @@ The opening scene gives visitors a direct path to explore the technology or cont
 Nerosta serves professional buyers looking for individual appliances and families planning outdoor kitchens. Lana gave each audience a separate way into the catalog. Equipment appears on white backgrounds for comparison, while complete kitchens appear in terrace and poolside settings.
 
 The mobile storefront uses two columns for products and full-width images for custom kitchens. Red accents highlight prices and actions. An animated logo traces the mark in fire. Campaign layouts adapt the product photography for feeds and stories.
+
+### Kayaks Kfar Blum
+
+[UX research and responsive web design](https://lanagordi.github.io/LanaGDesign.com/projects/kayakskfarblum/)
+
+Lana used interviews, usability studies, reservation inquiries and analytics to identify what made it hard for families and group organizers to plan a visit. She reorganized the Hebrew homepage into four activity categories and placed relevant FAQs on each activity page.
+
+The redesigned mobile menu gives visitors direct access to tickets, the reservations team and Waze directions. After launch, Google Analytics showed a sharp increase in taps on the mobile menu.
 
 ### Empress Diamonds
 
