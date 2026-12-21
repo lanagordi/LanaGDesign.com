@@ -89,6 +89,12 @@ Lana used interviews, usability studies, reservation inquiries and analytics to 
 
 The redesigned mobile menu gives visitors direct access to tickets, the reservations team and Waze directions. After launch, Google Analytics showed a sharp increase in taps on the mobile menu.
 
+### Dronix
+
+[Mobile app design, UX research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/)
+
+Lana designed Dronix as a four-week concept for the Google UX Design Certificate. The case study follows a pharmacy owner who needs to send medication to customers who live far from the store. It shows how user interviews, paper sketches and usability tests shaped the booking flow, order review and live flight map.
+
 ### Empress Diamonds
 
 [Jewellery website redesign, development and campaign imagery](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/)

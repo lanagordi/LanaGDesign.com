@@ -155,16 +155,17 @@ if (window.gsap && window.ScrollTrigger) {
 
   const motion = gsap.matchMedia();
   motion.add('(prefers-reduced-motion: no-preference)', () => {
-    if (window.scrollY < 10) {
+    const hero = document.querySelector('.hero');
+    if (hero && window.scrollY < 10) {
       gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'all' } })
         .from('.hero__mark', { opacity: 0, duration: 1.15 }, 0)
         .from('.hero__stage', { y: 48, opacity: 0, duration: 1.15 }, .06)
         .from('.hero h1 span span', { yPercent: 105, duration: .95, stagger: .09 }, .18)
         .from('.hero .eyebrow, .hero__cue', { opacity: 0, y: 12, duration: .7, stagger: .08 }, .38);
     }
-    gsap.to('.hero', {
+    if (hero) gsap.to(hero, {
       opacity: 0, ease: 'power2.in',
-      scrollTrigger: { trigger: '.hero', start: 'top -8%', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: hero, start: 'top -8%', end: 'bottom top', scrub: true }
     });
 
     function rise(selector) {

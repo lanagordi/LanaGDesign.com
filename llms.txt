@@ -20,6 +20,7 @@
 - [Elssway](https://lanagordi.github.io/LanaGDesign.com/projects/ellsway/): Website redesign and illustrations explaining wireless vehicle charging.
 - [Nerosta Industries](https://lanagordi.github.io/LanaGDesign.com/projects/nerosta/): E-commerce for professional kitchens and home cooks.
 - [Kayaks Kfar Blum](https://lanagordi.github.io/LanaGDesign.com/projects/kayakskfarblum/) covers visitor research, activity discovery and mobile ticket booking for an adventure park.
+- [Dronix](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/) explores drone delivery through UX research, a mobile prototype and a visual identity.
 - [Empress Diamonds](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.
 - [Creative Showcase](https://lanagordi.github.io/LanaGDesign.com/projects/creatives/): Short films, paid ads and social artwork across multiple brands.
 
