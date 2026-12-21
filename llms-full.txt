@@ -95,6 +95,12 @@ Lana used interviews, usability studies, reservation inquiries and analytics to 
 
 The redesigned mobile menu gives visitors direct access to tickets, the reservations team and Waze directions. After launch, Google Analytics showed a sharp increase in taps on the mobile menu.
 
+### Relocate.me
+
+[Real estate app design, research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/)
+
+Lana spent four weeks designing a mobile web app for finding, renting, buying and listing homes. A survey of 45 people, interviews and usability tests informed the map and list views, saved searches and shared shortlists. The case study includes the original survey charts, wireframes, prototype video and screen designs before and after testing.
+
 ### Dronix
 
 [Mobile app design, UX research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/)
