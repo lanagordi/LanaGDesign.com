@@ -95,6 +95,12 @@ Lana used interviews, usability studies, reservation inquiries and analytics to 
 
 The redesigned mobile menu gives visitors direct access to tickets, the reservations team and Waze directions. After launch, Google Analytics showed a sharp increase in taps on the mobile menu.
 
+### Charts.css
+
+[UI/UX and branding for a CSS framework](https://lanagordi.github.io/LanaGDesign.com/projects/chartsCSS/)
+
+Lana used interviews and competitive research to redesign the Charts.css homepage and documentation. The case study includes an animated chart breakdown, the navigation map, wireframes, the animated radial logo, twelve interactive chart examples and developer feedback.
+
 ### Relocate.me
 
 [Real estate app design, research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/)
