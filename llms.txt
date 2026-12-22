@@ -27,6 +27,7 @@
 - [Relocate.me](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/) follows the design of a mobile real estate app for people looking for a home together.
 - [Dronix](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/) explores drone delivery through UX research, a mobile prototype and a visual identity.
 - [Empress Diamonds](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.
+- [AppMuse](https://lanagordi.github.io/LanaGDesign.com/projects/appmuse/) shows a software agency’s Hebrew website before and after the redesign, its social ads and presentation deck.
 - [Creative Showcase](https://lanagordi.github.io/LanaGDesign.com/projects/creatives/): Short films, paid ads and social artwork across multiple brands.
 
 ## Contact
