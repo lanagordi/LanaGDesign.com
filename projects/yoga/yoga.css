@@ -1,0 +1,143 @@
+:root {
+  --olive: #6a6f29;
+  --sage: #bcbe9c;
+  --cream: #f4efec;
+  --charcoal: #252525;
+  --case-accent: var(--sage);
+  --case-backdrop: var(--cream);
+  --case-shade: linear-gradient(122deg, #5a512822, #5a512800 45%, #5c52292b);
+  --case-band: linear-gradient(135deg, #1e2019, #141511 58%, #272821);
+}
+body { overflow-x: clip; }
+main [hidden] { display: none; }
+.nav { pointer-events: none; }
+.nav :is(a, button) { pointer-events: auto; }
+.chapter .text-link { margin-top: 1rem; }
+.chapter .text-link:hover { border-color: var(--sage); color: var(--sage); }
+
+/* Reuse the case-study laptop and fit the desktop part of the original mockup in its bezel. */
+.hero__lighting {
+  background:
+    radial-gradient(ellipse 33% 52% at 81% 74%, #777d3075, transparent 96%),
+    radial-gradient(ellipse 51% 72% at 49% 68%, #414136, #151613 60%, transparent 100%),
+    linear-gradient(145deg, #11120e, #090a08 65%);
+}
+.hero__mark {
+  height: auto; fill: var(--sage); stroke: none; opacity: .19; filter: none;
+  mask-image: linear-gradient(black, transparent);
+}
+.hero h1 { font-size: min(5.55vw, 9.5svh); letter-spacing: -.022em; }
+.hero__device { filter: grayscale(1) sepia(.44) hue-rotate(15deg); }
+.hero__display { background: var(--cream); }
+.hero__display img {
+  position: absolute; max-width: none; width: 142.6%; height: 146%; top: -21.7%; left: -16%;
+}
+.hero__cue:hover { background: #bcbe9c1c; border-color: var(--sage); }
+.showcase__devices { filter: drop-shadow(0 1.2vw 1.4vw #37261540); }
+
+/* The two panels meet in the middle. Each color can be tried on the mark. */
+.brand__grid { position: relative; grid-template-columns: 1fr 1fr; }
+.brand__art {
+  aspect-ratio: 1.22; display: grid; place-items: center; overflow: clip;
+  background: var(--cream); color: var(--olive);
+  transition: background-color .48s, color .48s;
+}
+.vida {
+  width: 56%; height: auto; fill: currentColor; stroke: none;
+  stroke-linecap: butt; stroke-linejoin: miter;
+}
+.vida__strokes path { stroke-dasharray: 1 1; }
+.brand__identity { display: block; }
+.brand__grid:has([data-color="#6A6F29"]:is(:hover, :focus-visible)) .brand__art {
+  background: var(--olive); color: var(--cream);
+}
+.brand__grid:has([data-color="#BCBE9C"]:is(:hover, :focus-visible)) .brand__art {
+  background: var(--sage); color: var(--charcoal);
+}
+.brand__grid:has([data-color="#F4EFEC"]:is(:hover, :focus-visible)) .brand__art {
+  background: var(--cream); color: var(--charcoal);
+}
+.brand__grid:has([data-color="#252525"]:is(:hover, :focus-visible)) .brand__art {
+  background: var(--charcoal); color: var(--sage);
+}
+.replay {
+  position: absolute; right: 4%; bottom: 5%; display: grid; place-items: center;
+  width: 44px; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor;
+}
+.replay svg { width: 50%; height: auto; transition: transform .8s var(--ease-out); }
+.replay:is(:hover, :focus-visible) svg { transform: rotate(-360deg); }
+.replay:focus-visible, .palette button:focus-visible { outline: 2px solid currentColor; }
+.palette {
+  position: absolute; inset: 0; flex-direction: column; overflow: clip;
+}
+.palette button {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 7%; font-size: clamp(.875rem, 1.25vw, 1.15rem); letter-spacing: .04em;
+}
+.palette button::before { order: 1; font-weight: 300; opacity: 1; }
+.palette button:focus-visible { outline-offset: -6px; }
+.palette li:focus-within { flex: 1.25; }
+.palette span { transition: transform .5s var(--ease-out); }
+.palette button:is(:hover, :focus-visible) span { transform: translateX(.6em); }
+
+/* The gallery follows the two counter-moving rows in the Nerosta template. */
+.applications .pages__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.applications .post { margin: 0; overflow: clip; aspect-ratio: 1; }
+.applications img {
+  height: 100%; object-fit: cover;
+  transition: transform 1.1s var(--ease-out), filter .45s;
+}
+.applications .post:focus-visible::after { opacity: 1; }
+.layouts {
+  position: relative; isolation: isolate; overflow: clip;
+  background: var(--cream); padding-block: min(9vw, 150px);
+}
+.layouts__backdrop {
+  position: absolute; inset: 0; height: 100%; object-fit: cover; z-index: -1;
+}
+.layouts__pair {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  width: min(85%, 1210px);
+}
+.layouts__pair a { cursor: zoom-in; }
+.layouts__pair img {
+  filter: drop-shadow(0 1.6vw 1.8vw #56432e29);
+  transition: transform .9s var(--ease-out);
+}
+.layouts__pair a:focus-visible { outline-color: var(--olive); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .applications .post:is(:hover, :focus-visible) img { transform: scale(1.065); }
+  .layouts__pair a:is(:hover, :focus-visible) { z-index: 1; }
+  .layouts__pair a:is(:hover, :focus-visible) img { transform: translateY(-.6%) scale(1.035); }
+}
+@media (max-width: 960px) {
+  .applications .pages__row { grid-template-columns: repeat(2, minmax(0, 1fr)); rotate: none; }
+  .applications .pages__band { padding: 5% 4%; }
+  .layouts__pair { width: 95%; }
+}
+@media (max-width: 740px), (max-aspect-ratio: 1/1) {
+  .hero__mark { top: 12%; width: min(84vw, 49svh); }
+  .hero h1 { font-size: min(12.5vw, 6.5svh); }
+}
+@media (max-width: 740px) {
+  .showcase__devices { width: 92%; }
+  .brand__grid { grid-template-columns: 1fr; }
+  .brand__art { aspect-ratio: 1.16; }
+  .brand__identity { aspect-ratio: auto; height: clamp(15rem, 63vw, 20rem); }
+  .applications .post::after {
+    width: 30px; top: .5rem; right: .5rem; font-size: 1.12rem;
+  }
+  .layouts__pair { grid-template-columns: 1fr; max-width: 465px; gap: 1.25rem; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero { height: 100svh; min-height: 320px; }
+  .hero__mark { top: 20%; width: min(74vw, 112svh); }
+  .hero__stage { width: min(57vw, 96svh); }
+  .hero__copy { bottom: 15%; }
+  .hero h1 { font-size: min(5.55vw, 10svh); }
+  .eyebrow { margin-bottom: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palette button:hover span, .palette button:hover::before { transform: none; }
+  .palette li:is(:hover, :focus-within) { flex: 1; }
+}

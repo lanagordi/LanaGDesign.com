@@ -23,6 +23,7 @@
 - [GEM Dance Company](https://lanagordi.github.io/LanaGDesign.com/projects/gem/) features a bilingual website, the animated monogram and the Waggle Dance poster.
 - [Kayaks Kfar Blum](https://lanagordi.github.io/LanaGDesign.com/projects/kayakskfarblum/) covers visitor research, activity discovery and mobile ticket booking for an adventure park.
 - [Charts.css](https://lanagordi.github.io/LanaGDesign.com/projects/chartsCSS/) covers the homepage, developer documentation and animated logo for a CSS data visualization framework.
+- [Yoga Vida](https://lanagordi.github.io/LanaGDesign.com/projects/yoga/) shows the yoga studio’s logo, color palette, merchandise and landing page.
 - [Relocate.me](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/) follows the design of a mobile real estate app for people looking for a home together.
 - [Dronix](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/) explores drone delivery through UX research, a mobile prototype and a visual identity.
 - [Empress Diamonds](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.

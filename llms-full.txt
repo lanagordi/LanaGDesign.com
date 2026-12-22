@@ -101,6 +101,12 @@ The redesigned mobile menu gives visitors direct access to tickets, the reservat
 
 Lana used interviews and competitive research to redesign the Charts.css homepage and documentation. The case study includes an animated chart breakdown, the navigation map, wireframes, the animated radial logo, twelve interactive chart examples and developer feedback.
 
+### Yoga Vida
+
+[Studio branding, logo and web design](https://lanagordi.github.io/LanaGDesign.com/projects/yoga/)
+
+Lana designed a visual identity and landing page for Yoga Vida Club. A figure stretching across the VIDA wordmark also appears on its own and in a repeating pattern. The case study shows the identity on studio walls, bags, towels and bottles, alongside the class booking experience.
+
 ### Relocate.me
 
 [Real estate app design, research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/)

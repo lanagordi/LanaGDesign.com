@@ -75,7 +75,8 @@ function setZoom(enlarged) {
   zoom.setAttribute('aria-label', enlarged ? 'Zoom out' : 'Zoom in');
   canvas.scrollTop = 0;
   const extraWidth = canvas.scrollWidth - canvas.clientWidth;
-  canvas.scrollLeft = viewer.dataset.view === 'website' ? extraWidth : extraWidth / 2;
+  const alignRight = viewer.dataset.view === 'website' && viewer.dataset.zoomAlign !== 'center';
+  canvas.scrollLeft = alignRight ? extraWidth : extraWidth / 2;
 }
 
 function displayItem(index) {
