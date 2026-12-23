@@ -1,0 +1,136 @@
+@import url("fonts.css?v=23");
+@import url("tokens.css?v=4");
+
+/* The XML is the page. Keep the URLs, dates and count driven by its contents. */
+urlset {
+  --inset: max(var(--gutter), (100% - 1320px) / 2);
+  --row-pad: clamp(1rem, 1.55vw, 1.4rem);
+  --row-edge: clamp(.75rem, 1.6vw, 1.75rem);
+  --logo-height: 2.5rem;
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 var(--inset) var(--space-8);
+  background: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  counter-reset: page;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+urlset::before {
+  content: "Sitemap";
+  display: block;
+  padding: clamp(7.5rem, 10vw, 10rem) 0 clamp(5.5rem, 7vw, 7rem);
+  font: 700 clamp(3rem, 7.5vw, 6rem)/var(--lh-tight) var(--font-display);
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  background:
+    radial-gradient(ellipse 42% 50% at 59% 50%, transparent, var(--color-bg) 98%),
+    radial-gradient(circle, #ffffff30 .7px, transparent .95px) center / 6px 6px;
+}
+
+/* Signature and running total sit above the title. */
+url:first-of-type::after, urlset::after {
+  position: absolute;
+  top: 2rem;
+  height: var(--logo-height);
+}
+url:first-of-type::after {
+  content: "";
+  left: var(--inset);
+  aspect-ratio: 137 / 58;
+  background: var(--white);
+  mask: url("../img/logo.svg") center / contain no-repeat;
+}
+urlset::after {
+  content: "XML  /  " counter(page) " URLs";
+  right: var(--inset);
+  color: var(--grey-200);
+  font: 500 var(--fs-label)/var(--logo-height) var(--font-mono);
+  white-space: pre;
+  letter-spacing: var(--tracking-label);
+}
+
+url {
+  display: grid;
+  grid-template-columns: clamp(3rem, 7vw, 6.5rem) minmax(0, 1fr) auto;
+  padding: var(--row-pad) var(--row-edge);
+  border-top: 1px solid var(--color-line);
+  counter-increment: page;
+}
+url:last-of-type { border-bottom: 1px solid var(--color-line); }
+url::before, loc, lastmod {
+  display: flex;
+  align-items: center;
+}
+url::before, loc::before, lastmod::before {
+  color: var(--grey-400);
+  font: 400 var(--fs-label)/1.5 var(--font-mono);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+url::before { content: counter(page, decimal-leading-zero); }
+loc, lastmod { position: relative; }
+loc {
+  font: 400 clamp(1rem, .8rem + .65vw, 1.4rem)/1.45 var(--font-sans);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+  padding-right: 1rem;
+  -webkit-user-select: all;
+  user-select: all;
+}
+lastmod {
+  color: var(--grey-300);
+  font: 400 var(--fs-small)/1.5 var(--font-mono);
+  white-space: nowrap;
+}
+url:first-of-type loc::before, url:first-of-type lastmod::before {
+  position: absolute;
+  bottom: calc(100% + var(--row-pad) + 1rem);
+  white-space: nowrap;
+}
+url:first-of-type loc::before { content: "URL"; }
+url:first-of-type lastmod::before { content: "Last modified"; right: 0; }
+
+::selection { color: var(--white); background: var(--ink-600); }
+@media (hover: hover) {
+  url:hover { background: var(--paper); color: var(--ink-950); }
+  url:hover::before, url:hover lastmod { color: var(--ink-700); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  url, url::before, lastmod { transition: color var(--dur-fast), background-color var(--dur-fast); }
+}
+
+/* XML has no HTML viewport meta tag. Scale type for mobile layout viewports. */
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1000px) {
+  urlset {
+    --logo-height: 2rem;
+    --row-edge: 0;
+    font-size: clamp(1rem, 2.25svh, 4vw);
+  }
+  urlset::before {
+    padding: 6.5rem 0 2.5rem;
+    font-size: min(15vw, 5.5rem);
+  }
+  urlset::after, url:first-of-type::after { top: 1.5rem; }
+  url { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: .4rem; }
+  url::before { align-self: start; padding-top: .2rem; }
+  loc {
+    padding: 0;
+    font-size: min(1rem, 4.35vw);
+    /* Keep the slug together below the shared /projects/ prefix in Poppins. */
+    max-inline-size: 17.15em;
+  }
+  url:first-of-type loc::before { content: none; }
+  lastmod { grid-column: 2; font-size: .75rem; }
+  url lastmod::before, url:first-of-type lastmod::before {
+    content: "Modified";
+    position: static;
+    font-size: .65rem;
+    margin-right: .75rem;
+  }
+}
