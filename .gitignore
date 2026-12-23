@@ -4,6 +4,7 @@
 !/.gitignore
 !/.nojekyll
 !/index.html
+!/404.html
 !/about.html
 !/about/
 !/contact.html
@@ -21,13 +22,6 @@
 !/assets/img/
 !/assets/js/
 !/assets/vendor/
-
-# Only the old URLs' redirect pages belong under home.
-!/home/
-/home/*
-!/home/projects/
-/home/projects/*/*
-!/home/projects/*/index.html
 
 !/projects/
 

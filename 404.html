@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Lana G Design</title>
+  <script>
+    // GitHub Pages serves this file at the original address of a missing page.
+    const legacy = location.pathname.match(/^\/home(\/projects(?:\/[\w-]+)?)(?:\/index\.html|\/)?$/);
+    if (legacy) location.replace(legacy[1] + '/' + location.search + location.hash);
+  </script>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <style>
+    main { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 1.5rem; padding: var(--gutter); }
+    h1 { font: 400 var(--fs-h1)/var(--lh-head) var(--font-display); letter-spacing: -.04em; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="mono">Lana G Design · 404</p>
+    <h1>Page not found</h1>
+    <nav aria-label="Portfolio">
+      <a class="btn btn--solid" href="/projects/">View projects</a>
+      <a class="btn btn--ghost" href="/">Home</a>
+    </nav>
+  </main>
+</body>
+</html>
