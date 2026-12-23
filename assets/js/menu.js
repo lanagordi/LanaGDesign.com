@@ -16,18 +16,6 @@ const logo   = brand.querySelector('.menu__logo');
 const strokes = [...logo.querySelectorAll('path')];
 const tag    = brand.querySelector('.menu__tag');
 
-// Resolve from the shared module so the shortcut also works on nested case studies.
-const projectsItem = menu.querySelector('.menu__count')?.closest('li');
-if (projectsItem) {
-  const item = document.createElement('li');
-  const link = document.createElement('a');
-  link.className = 'menu__link menu__case';
-  link.href = new URL('../../projects/gem/', import.meta.url);
-  link.innerHTML = '<span class="menu__text">GEM Dance Company</span>';
-  item.append(link);
-  projectsItem.after(item);
-}
-
 const links  = [...menu.querySelectorAll('.menu__link')];
 const rules  = [...menu.querySelectorAll('.menu__rule')];
 const topLabel = menu.querySelector('.menu__top .menu__label');
