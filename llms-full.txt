@@ -2,7 +2,7 @@
 
 > Lana Gordiievska is a creative art director, UI/UX designer and web designer based in Tel Aviv. She works with AI startups, technology teams and consumer brands on identities, digital products, websites and campaigns.
 
-[Portfolio](https://lanagordi.github.io/LanaGDesign.com/) · [About Lana](https://lanagordi.github.io/LanaGDesign.com/about.html) · [Project inquiries](mailto:Lana1Gordi@gmail.com)
+[Portfolio](https://lanagdesign.com/) · [About Lana](https://lanagdesign.com/about.html) · [Project inquiries](mailto:Lana1Gordi@gmail.com)
 
 ## Background
 
@@ -19,11 +19,11 @@ Lana earned a master’s degree in Mannheim, Germany. She has worked with Adobe 
 
 ## Selected projects
 
-The [project gallery](https://lanagordi.github.io/LanaGDesign.com/projects.html) includes 19 entries. The following case studies have their own public portfolio pages.
+The [project gallery](https://lanagdesign.com/projects.html) includes 19 entries. The following case studies have their own public portfolio pages.
 
 ### Relementify
 
-[Product design, brand identity and motion](https://lanagordi.github.io/LanaGDesign.com/projects/relementi/)
+[Product design, brand identity and motion](https://lanagdesign.com/projects/relementi/)
 
 Relementify is an Elementor plugin that lets designers apply a style to a widget in one click. Lana designed more than 1,000 presets, created the logo, built the website and produced short product films.
 
@@ -31,19 +31,19 @@ A diagonal cut keeps the letter R recognizable at icon size. The website pairs M
 
 ### WAWA
 
-[Brand identity and responsive web design](https://lanagordi.github.io/LanaGDesign.com/projects/wawa/)
+[Brand identity and responsive web design](https://lanagdesign.com/projects/wawa/)
 
 WAWA advises architects on green building and sustainable design. The case study includes two interactive website designs, a 3D model of how wind and light move through a city block, and a 24-page brand book.
 
 ### Karine Yehuda
 
-[Brand identity and web design](https://lanagordi.github.io/LanaGDesign.com/projects/karine/)
+[Brand identity and web design](https://lanagdesign.com/projects/karine/)
 
 The case study pairs Karine Yehuda’s monogram and stationery with a 12-page brand book and matching desktop and mobile views of her Hebrew interior design portfolio.
 
 ### D-Robotics Israel
 
-[Brand identity, Hebrew website and social media](https://lanagordi.github.io/LanaGDesign.com/projects/drobotics/)
+[Brand identity, Hebrew website and social media](https://lanagdesign.com/projects/drobotics/)
 
 A hotel lobby and a warehouse have different cleaning needs. Lana organized the robot catalog by task so visitors can compare models by floor coverage and aisle width. Each card highlights a key measurement. Product pages provide specifications and a route to book an on-site demonstration.
 
@@ -51,7 +51,7 @@ The mobile layout places four categories above the first model. A cyan circuit i
 
 ### Forbes Israel
 
-[Editorial design, live events and digital campaigns](https://lanagordi.github.io/LanaGDesign.com/projects/forbes/)
+[Editorial design, live events and digital campaigns](https://lanagdesign.com/projects/forbes/)
 
 Lana’s work for Forbes Israel includes the Forbes Live Events website and two digital editions she led in 2025. For MODY Israel Architects, she built a gallery of portraits that open into individual profiles. For Best Doctors, she designed a Hebrew survey page inviting physicians to nominate their peers.
 
@@ -59,7 +59,7 @@ On desktop, the invitation sits over a surgical team photograph. On mobile, the 
 
 ### R&G AI Cybersecurity
 
-[Visual identity, launch film and print](https://lanagordi.github.io/LanaGDesign.com/projects/cyber/)
+[Visual identity, launch film and print](https://lanagdesign.com/projects/cyber/)
 
 R&G stands for Reliability & Guarantee. Lana chose an eagle to represent protection and developed a horizontal logo, a stacked version for narrow spaces and an eagle-only favicon. The case study shows clear space, typography, colors and applications on social posts, business cards and outdoor signage.
 
@@ -67,13 +67,13 @@ The launch film *Seconds Apart* illustrates a security decision. A single accoun
 
 ### IndieBook
 
-[Marketing design for an online bookstore](https://lanagordi.github.io/LanaGDesign.com/projects/indiebook/)
+[Marketing design for an online bookstore](https://lanagdesign.com/projects/indiebook/)
 
 Lana designed social posts, reels, stories, banners and ads for IndieBook.co.il. The case study brings together Hebrew campaigns for romance, thrillers and science fiction, seasonal promotions for Shopping IL and Black Friday, and a collection of illustrated stickers.
 
 ### Elssway
 
-[Web design and development for wireless charging](https://lanagordi.github.io/LanaGDesign.com/projects/ellsway/)
+[Web design and development for wireless charging](https://lanagdesign.com/projects/ellsway/)
 
 Lana redesigned and built the Elssway website around a visual explanation of wireless vehicle charging. A green trail follows a rider along a city street. Later, the light passes between two hands to illustrate power moving without a cable.
 
@@ -81,7 +81,7 @@ The opening scene gives visitors a direct path to explore the technology or cont
 
 ### Nerosta Industries
 
-[E-commerce, responsive design and social campaigns](https://lanagordi.github.io/LanaGDesign.com/projects/nerosta/)
+[E-commerce, responsive design and social campaigns](https://lanagdesign.com/projects/nerosta/)
 
 Nerosta serves professional buyers looking for individual appliances and families planning outdoor kitchens. Lana gave each audience a separate way into the catalog. Equipment appears on white backgrounds for comparison, while complete kitchens appear in terrace and poolside settings.
 
@@ -89,7 +89,7 @@ The mobile storefront uses two columns for products and full-width images for cu
 
 ### Kayaks Kfar Blum
 
-[UX research and responsive web design](https://lanagordi.github.io/LanaGDesign.com/projects/kayakskfarblum/)
+[UX research and responsive web design](https://lanagdesign.com/projects/kayakskfarblum/)
 
 Lana used interviews, usability studies, reservation inquiries and analytics to identify what made it hard for families and group organizers to plan a visit. She reorganized the Hebrew homepage into four activity categories and placed relevant FAQs on each activity page.
 
@@ -97,37 +97,37 @@ The redesigned mobile menu gives visitors direct access to tickets, the reservat
 
 ### Charts.css
 
-[UI/UX and branding for a CSS framework](https://lanagordi.github.io/LanaGDesign.com/projects/chartsCSS/)
+[UI/UX and branding for a CSS framework](https://lanagdesign.com/projects/chartsCSS/)
 
 Lana used interviews and competitive research to redesign the Charts.css homepage and documentation. The case study includes an animated chart breakdown, the navigation map, wireframes, the animated radial logo, twelve interactive chart examples and developer feedback.
 
 ### Yoga Vida
 
-[Studio branding, logo and web design](https://lanagordi.github.io/LanaGDesign.com/projects/yoga/)
+[Studio branding, logo and web design](https://lanagdesign.com/projects/yoga/)
 
 Lana designed a visual identity and landing page for Yoga Vida Club. A figure stretching across the VIDA wordmark also appears on its own and in a repeating pattern. The case study shows the identity on studio walls, bags, towels and bottles, alongside the class booking experience.
 
 ### Relocate.me
 
-[Real estate app design, research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/)
+[Real estate app design, research and visual identity](https://lanagdesign.com/projects/relocateme/)
 
 Lana spent four weeks designing a mobile web app for finding, renting, buying and listing homes. A survey of 45 people, interviews and usability tests informed the map and list views, saved searches and shared shortlists. The case study includes the original survey charts, wireframes, prototype video and screen designs before and after testing.
 
 ### Dronix
 
-[Mobile app design, UX research and visual identity](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/)
+[Mobile app design, UX research and visual identity](https://lanagdesign.com/projects/dronix/)
 
 Lana designed Dronix as a four-week concept for the Google UX Design Certificate. The case study follows a pharmacy owner who needs to send medication to customers who live far from the store. It shows how user interviews, paper sketches and usability tests shaped the booking flow, order review and live flight map.
 
 ### GEM Dance Company
 
-[Web design, development and poster design](https://lanagordi.github.io/LanaGDesign.com/projects/gem/)
+[Web design, development and poster design](https://lanagdesign.com/projects/gem/)
 
 Lana designed and built the [GEM Dance Company website](https://gemdanceco.com/) in Hebrew and English. Visitors can explore the repertoire, meet the dancers and find tickets by date and venue. The case study also shows GEM’s monogram in motion and the poster for Waggle Dance.
 
 ### Empress Diamonds
 
-[Jewellery website redesign, development and campaign imagery](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/)
+[Jewellery website redesign, development and campaign imagery](https://lanagdesign.com/projects/empress-diamonds/)
 
 The original storefront placed products and the consultation invitation far down the page. Lana shortened the header, simplified navigation, moved secondary links into the footer and brought collections closer to the top. A short introduction and clear actions give shoppers an early route to booking a consultation.
 
@@ -135,13 +135,13 @@ The case study compares the original and redesigned layouts. It also shows socia
 
 ### AppMuse
 
-[Website redesign, social campaigns and presentation design](https://lanagordi.github.io/LanaGDesign.com/projects/appmuse/)
+[Website redesign, social campaigns and presentation design](https://lanagdesign.com/projects/appmuse/)
 
 Lana redesigned the Hebrew landing page for AppMuse, a software development agency. The case study pairs the original site with the redesign. A short video ad, social posts and presentation slides show how the agency uses the same colors and illustrations across its marketing materials.
 
 ### Creative Showcase
 
-[Campaigns, paid advertising and short films](https://lanagordi.github.io/LanaGDesign.com/projects/creatives/)
+[Campaigns, paid advertising and short films](https://lanagdesign.com/projects/creatives/)
 
 The collection brings together art direction, graphic design and motion work for jewellery, property management, insurance, publishing and technology brands. The reel gallery includes Yairi’s tennis bracelet and eternity ring, Gusakov’s property management and building services, Rubicon’s contractors insurance and Rotem Magen’s home and family campaigns.
 
@@ -149,7 +149,7 @@ The artwork gallery includes social graphics, product close-ups and campaign con
 
 ## Contact and professional profiles
 
-For project inquiries, [contact Lana](https://lanagordi.github.io/LanaGDesign.com/contact.html) or email [Lana1Gordi@gmail.com](mailto:Lana1Gordi@gmail.com).
+For project inquiries, [contact Lana](https://lanagdesign.com/contact.html) or email [Lana1Gordi@gmail.com](mailto:Lana1Gordi@gmail.com).
 
 - [LinkedIn](https://www.linkedin.com/in/lana-gordiievska/)
 - [Behance](https://www.behance.net/lanagordiievska)

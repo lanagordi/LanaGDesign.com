@@ -4,35 +4,35 @@
 
 ## Portfolio
 
-- [Home and services](https://lanagordi.github.io/LanaGDesign.com/): Branding, UI/UX, web development, graphic design, social media and campaigns.
-- [About Lana](https://lanagordi.github.io/LanaGDesign.com/about.html): Experience, design practice and tools.
-- [Projects](https://lanagordi.github.io/LanaGDesign.com/projects.html): Browse work by discipline.
-- [Full portfolio text](https://lanagordi.github.io/LanaGDesign.com/llms-full.txt) includes services, background, case studies and contact details in one Markdown file.
+- [Home and services](https://lanagdesign.com/): Branding, UI/UX, web development, graphic design, social media and campaigns.
+- [About Lana](https://lanagdesign.com/about.html): Experience, design practice and tools.
+- [Projects](https://lanagdesign.com/projects.html): Browse work by discipline.
+- [Full portfolio text](https://lanagdesign.com/llms-full.txt) includes services, background, case studies and contact details in one Markdown file.
 
 ## Case studies
 
-- [Relementify](https://lanagordi.github.io/LanaGDesign.com/projects/relementi/): Elementor plugin identity, more than 1,000 widget presets, website and product films.
-- [WAWA](https://lanagordi.github.io/LanaGDesign.com/projects/wawa/): Green building consultancy identity, interactive 3D studies and responsive Hebrew website.
-- [Karine Yehuda](https://lanagordi.github.io/LanaGDesign.com/projects/karine/): Interior design studio branding, stationery and responsive Hebrew website.
-- [D-Robotics Israel](https://lanagordi.github.io/LanaGDesign.com/projects/drobotics/): Visual identity, Hebrew robot catalog, mobile design and social campaigns.
-- [Forbes Israel](https://lanagordi.github.io/LanaGDesign.com/projects/forbes/): Live events, editorial experiences and the 2025 Best Doctors campaign.
-- [R&G AI Cybersecurity](https://lanagordi.github.io/LanaGDesign.com/projects/cyber/): Responsive eagle logo, brand guidelines, launch film and signage.
-- [IndieBook](https://lanagordi.github.io/LanaGDesign.com/projects/indiebook/) features Hebrew social campaigns, website banners and stickers for an online bookstore.
-- [Elssway](https://lanagordi.github.io/LanaGDesign.com/projects/ellsway/): Website redesign and illustrations explaining wireless vehicle charging.
-- [Nerosta Industries](https://lanagordi.github.io/LanaGDesign.com/projects/nerosta/): E-commerce for professional kitchens and home cooks.
-- [GEM Dance Company](https://lanagordi.github.io/LanaGDesign.com/projects/gem/) features a bilingual website, the animated monogram and the Waggle Dance poster.
-- [Kayaks Kfar Blum](https://lanagordi.github.io/LanaGDesign.com/projects/kayakskfarblum/) covers visitor research, activity discovery and mobile ticket booking for an adventure park.
-- [Charts.css](https://lanagordi.github.io/LanaGDesign.com/projects/chartsCSS/) covers the homepage, developer documentation and animated logo for a CSS data visualization framework.
-- [Yoga Vida](https://lanagordi.github.io/LanaGDesign.com/projects/yoga/) shows the yoga studio’s logo, color palette, merchandise and landing page.
-- [Relocate.me](https://lanagordi.github.io/LanaGDesign.com/projects/relocateme/) follows the design of a mobile real estate app for people looking for a home together.
-- [Dronix](https://lanagordi.github.io/LanaGDesign.com/projects/dronix/) explores drone delivery through UX research, a mobile prototype and a visual identity.
-- [Empress Diamonds](https://lanagordi.github.io/LanaGDesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.
-- [AppMuse](https://lanagordi.github.io/LanaGDesign.com/projects/appmuse/) shows a software agency’s Hebrew website before and after the redesign, its social ads and presentation deck.
-- [Creative Showcase](https://lanagordi.github.io/LanaGDesign.com/projects/creatives/): Short films, paid ads and social artwork across multiple brands.
+- [Relementify](https://lanagdesign.com/projects/relementi/): Elementor plugin identity, more than 1,000 widget presets, website and product films.
+- [WAWA](https://lanagdesign.com/projects/wawa/): Green building consultancy identity, interactive 3D studies and responsive Hebrew website.
+- [Karine Yehuda](https://lanagdesign.com/projects/karine/): Interior design studio branding, stationery and responsive Hebrew website.
+- [D-Robotics Israel](https://lanagdesign.com/projects/drobotics/): Visual identity, Hebrew robot catalog, mobile design and social campaigns.
+- [Forbes Israel](https://lanagdesign.com/projects/forbes/): Live events, editorial experiences and the 2025 Best Doctors campaign.
+- [R&G AI Cybersecurity](https://lanagdesign.com/projects/cyber/): Responsive eagle logo, brand guidelines, launch film and signage.
+- [IndieBook](https://lanagdesign.com/projects/indiebook/) features Hebrew social campaigns, website banners and stickers for an online bookstore.
+- [Elssway](https://lanagdesign.com/projects/ellsway/): Website redesign and illustrations explaining wireless vehicle charging.
+- [Nerosta Industries](https://lanagdesign.com/projects/nerosta/): E-commerce for professional kitchens and home cooks.
+- [GEM Dance Company](https://lanagdesign.com/projects/gem/) features a bilingual website, the animated monogram and the Waggle Dance poster.
+- [Kayaks Kfar Blum](https://lanagdesign.com/projects/kayakskfarblum/) covers visitor research, activity discovery and mobile ticket booking for an adventure park.
+- [Charts.css](https://lanagdesign.com/projects/chartsCSS/) covers the homepage, developer documentation and animated logo for a CSS data visualization framework.
+- [Yoga Vida](https://lanagdesign.com/projects/yoga/) shows the yoga studio’s logo, color palette, merchandise and landing page.
+- [Relocate.me](https://lanagdesign.com/projects/relocateme/) follows the design of a mobile real estate app for people looking for a home together.
+- [Dronix](https://lanagdesign.com/projects/dronix/) explores drone delivery through UX research, a mobile prototype and a visual identity.
+- [Empress Diamonds](https://lanagdesign.com/projects/empress-diamonds/): Jewellery storefront, consultation booking and campaign imagery.
+- [AppMuse](https://lanagdesign.com/projects/appmuse/) shows a software agency’s Hebrew website before and after the redesign, its social ads and presentation deck.
+- [Creative Showcase](https://lanagdesign.com/projects/creatives/): Short films, paid ads and social artwork across multiple brands.
 
 ## Contact
 
-- [Contact Lana](https://lanagordi.github.io/LanaGDesign.com/contact.html) to start a project.
+- [Contact Lana](https://lanagdesign.com/contact.html) to start a project.
 - [Email Lana](mailto:Lana1Gordi@gmail.com): Project inquiries and collaborations.
 - [LinkedIn](https://www.linkedin.com/in/lana-gordiievska/): Professional profile.
 - [Behance](https://www.behance.net/lanagordiievska): Design portfolio.

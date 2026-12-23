@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lanagordi.github.io/LanaGDesign.com/sitemap.xml
+Sitemap: https://lanagdesign.com/sitemap.xml
