@@ -5,7 +5,9 @@
 !/.nojekyll
 !/index.html
 !/about.html
+!/about/
 !/contact.html
+!/contact/
 !/projects.html
 !/robots.txt
 !/sitemap.xml

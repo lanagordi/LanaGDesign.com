@@ -2,7 +2,7 @@
 
 > Lana Gordiievska is a creative art director, UI/UX designer and web designer based in Tel Aviv. She works with AI startups, technology teams and consumer brands on identities, digital products, websites and campaigns.
 
-[Portfolio](https://lanagdesign.com/) · [About Lana](https://lanagdesign.com/about.html) · [Project inquiries](mailto:Lana1Gordi@gmail.com)
+[Portfolio](https://lanagdesign.com/) · [About Lana](https://lanagdesign.com/about/) · [Project inquiries](mailto:Lana1Gordi@gmail.com)
 
 ## Background
 
@@ -19,7 +19,7 @@ Lana earned a master’s degree in Mannheim, Germany. She has worked with Adobe 
 
 ## Selected projects
 
-The [project gallery](https://lanagdesign.com/projects.html) includes 19 entries. The following case studies have their own public portfolio pages.
+The [project gallery](https://lanagdesign.com/projects/) includes 19 entries. The following case studies have their own public portfolio pages.
 
 ### Relementify
 
@@ -149,7 +149,7 @@ The artwork gallery includes social graphics, product close-ups and campaign con
 
 ## Contact and professional profiles
 
-For project inquiries, [contact Lana](https://lanagdesign.com/contact.html) or email [Lana1Gordi@gmail.com](mailto:Lana1Gordi@gmail.com).
+For project inquiries, [contact Lana](https://lanagdesign.com/contact/) or email [Lana1Gordi@gmail.com](mailto:Lana1Gordi@gmail.com).
 
 - [LinkedIn](https://www.linkedin.com/in/lana-gordiievska/)
 - [Behance](https://www.behance.net/lanagordiievska)

@@ -5,8 +5,8 @@
 ## Portfolio
 
 - [Home and services](https://lanagdesign.com/): Branding, UI/UX, web development, graphic design, social media and campaigns.
-- [About Lana](https://lanagdesign.com/about.html): Experience, design practice and tools.
-- [Projects](https://lanagdesign.com/projects.html): Browse work by discipline.
+- [About Lana](https://lanagdesign.com/about/): Experience, design practice and tools.
+- [Projects](https://lanagdesign.com/projects/): Browse work by discipline.
 - [Full portfolio text](https://lanagdesign.com/llms-full.txt) includes services, background, case studies and contact details in one Markdown file.
 
 ## Case studies
@@ -32,7 +32,7 @@
 
 ## Contact
 
-- [Contact Lana](https://lanagdesign.com/contact.html) to start a project.
+- [Contact Lana](https://lanagdesign.com/contact/) to start a project.
 - [Email Lana](mailto:Lana1Gordi@gmail.com): Project inquiries and collaborations.
 - [LinkedIn](https://www.linkedin.com/in/lana-gordiievska/): Professional profile.
 - [Behance](https://www.behance.net/lanagordiievska): Design portfolio.
